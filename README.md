@@ -5,8 +5,9 @@ Thiết kế chi tiết: [docs/DESIGN.md](docs/DESIGN.md).
 
 **Tiến độ:** GĐ0 (khung hạ tầng), GĐ1 (chat lõi + auth, luồng pending → publish), GĐ2 (pipeline
 kiểm duyệt text / ảnh / video với provider giả lập), GĐ3 (adapter OpenAI / Qwen3Guard / Rekognition /
-Sightengine, Qwen3Guard tự host, job recheck + postcheck, dataset + `npm run eval`), GĐ4 (API admin) và GĐ5
-(frontend React + web push) đã xong. Còn GĐ6 (load test + tài liệu). Chỗ làm khác thiết kế ghi ở DESIGN 24.
+Sightengine, Qwen3Guard tự host, job recheck + postcheck, dataset + `npm run eval`), GĐ4 (API admin), GĐ5
+(frontend React + web push) và GĐ6 (load test, [docs/LOADTEST.md](docs/LOADTEST.md)) đã xong. Chỗ làm khác thiết
+kế ghi ở DESIGN 24.
 
 ## Cần có
 
@@ -132,6 +133,19 @@ Báo cáo ghi vào `docs/eval/<ngày>.md` + `.csv`; cấu hình thiếu key đư
 và lý do giữ ngưỡng: [docs/eval/vong1-nhan-xet.md](docs/eval/vong1-nhan-xet.md). Vòng 2 (có OpenAI), ngưỡng
 mới và 2 quyết định chính sách: [docs/eval/vong2-nhan-xet.md](docs/eval/vong2-nhan-xet.md). Dataset:
 [dataset/README.md](dataset/README.md).
+
+## Load test
+
+Chạy trên một stack Docker **riêng** (`chatshield-lt`, cổng 18080 / 27018 / 6380 / 19000), provider luôn là Mock:
+không đụng dữ liệu dev, không gọi API thật. Kết quả và phân tích: [docs/LOADTEST.md](docs/LOADTEST.md).
+
+```bash
+cd backend
+npm run loadtest -- S1 --quick --build    # lần đầu: build image, thử nhanh một kịch bản (số lượng / 10)
+npm run loadtest -- all --full            # mọi kịch bản S0–S9, S1b, thêm S1 với 10.000 video (~1,5 giờ)
+npm run loadtest:report -- scripts/loadtest/out/<lần chạy>   # sinh docs/loadtest/results.md + biểu đồ
+npm run loadtest -- --down                # tắt và xoá stack load test
+```
 
 ## API admin
 

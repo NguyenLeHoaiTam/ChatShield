@@ -1,6 +1,6 @@
 # ChatShield: tài liệu thiết kế
 
-> **Trạng thái: v0.7. GĐ0 (khung), GĐ1 (chat lõi + auth), GĐ2 (pipeline + MockProvider), GĐ3 (provider thật, recheck / postcheck, eval vòng 1–2), GĐ4 (API admin) và GĐ5 (frontend React + web push) đã code xong: 162 test backend + 12 test frontend xanh, kịch bản end-to-end 28 bước trên trình duyệt qua. Tiếp theo: GĐ6 (load test + tài liệu).**
+> **Trạng thái: v0.8. GĐ0 (khung), GĐ1 (chat lõi + auth), GĐ2 (pipeline + MockProvider), GĐ3 (provider thật, recheck / postcheck, eval vòng 1–2), GĐ4 (API admin), GĐ5 (frontend React + web push) và GĐ6 (load test, kết quả ở [LOADTEST.md](LOADTEST.md)) đã xong: 166 test backend + 12 test frontend xanh, kịch bản end-to-end 28 bước trên trình duyệt qua. Tiếp theo: eval ảnh, mở rộng tầng 1 + bộ test giữ riêng, tài liệu luồng / kiểm duyệt, báo cáo.**
 > Những chỗ code khác bản thiết kế ban đầu được ghi ở [mục 24](#24-thay-đổi-khi-code).
 > Những chỗ đánh dấu **⟨Qn⟩** là đề xuất của tôi, đang chờ bạn chốt. Danh sách câu hỏi nằm ở [mục 22](#22-câu-hỏi-cần-chốt).
 > Thông tin về provider (nhãn, giới hạn, quota) đã đối chiếu tài liệu chính thức ngày 27/11/2026, nguồn ở [mục 23](#23-nguồn-đã-kiểm-tra).
@@ -1693,6 +1693,9 @@ video dồn ứ.
 
 ### 18.2 Kịch bản (chạy với MockProvider, `docker compose --scale`)
 
+Kết quả đo: [LOADTEST.md](LOADTEST.md). Chỗ làm khác bảng dưới (quy mô S1, cách giả lập sự cố, storage trong RAM,
+thêm S0 / S1b): [24, GĐ6](#gđ6-10122026).
+
 | # | Kịch bản | Đo | Kỳ vọng |
 |---|---|---|---|
 | S1 | 10.000 video tổng hợp* × 10 khung, mock 300 ms, **không** giới hạn TPS. Lần lượt 1 / 2 / 4 / 8 `worker-frame` | Thời gian xử lý hết queue, throughput (khung/giây) | Gần tuyến tính tới khi chạm CPU / Redis |
@@ -1705,16 +1708,23 @@ video dồn ứ.
 | S8 | 3 instance API, 2.000 socket client giả lập rải đều | Tin tới đúng người nhận ở instance khác | redis-adapter hoạt động |
 | S9 | Text: tắt provider chính 5 phút rồi bật lại (dự phòng chạy bằng mock hoặc `guard` thật) | Số tin vào review tạm, số tin job `recheck` tự xử lý, thời gian hàng chờ trở về bình thường | Hàng chờ phình lên trong lúc chính hỏng, rồi tự rút về gần 0 sau khi chính hoạt động lại |
 
-\* "Video tổng hợp": chế độ `LOADTEST_SYNTHETIC_FRAMES=1` bỏ qua ffmpeg và dùng lại một bộ khung hình có sẵn.
+\* "Video tổng hợp": chế độ `LOADTEST_SYNTHETIC_FRAMES=N` bỏ qua ffprobe / ffmpeg và dùng N khung hình dựng sẵn,
+khác nhau (để dHash không bỏ mất).
 10.000 lần chạy ffmpeg thật trên laptop sẽ đo CPU của laptop chứ không đo kiến trúc queue. Có thêm một kịch bản nhỏ
 (200 video, ffmpeg thật) để đo riêng chi phí của bước prepare.
 
 ### 18.3 Công cụ
 
-- `scripts/loadtest/producer.js`: tạo user, phòng, rồi gửi tin qua socket thật (đi đúng đường API).
-- `scripts/loadtest/monitor.js`: mỗi giây đọc `getJobCounts()` của từng queue và số tin theo trạng thái → CSV.
-- `scripts/loadtest/report.js`: vẽ biểu đồ ra `docs/LOADTEST.md` (throughput theo số worker, độ trễ text theo thời
-  gian, độ dài queue).
+Trong `backend/scripts/loadtest/`, chạy bằng `npm run loadtest` / `npm run loadtest:report` (cách dùng ở LOADTEST.md):
+
+- `run.js`: dựng stack riêng `chatshield-lt`, chạy từng kịch bản, ghi `summary.json` / `samples.csv` / `messages.csv`.
+- `producer.js`: tạo user, phòng, rồi gửi tin qua socket thật (đi đúng đường API); theo dõi phía người nhận để
+  kiểm I1 / I5.
+- `monitor.js`: mỗi giây đọc `getJobCounts()` của từng queue, số tin theo trạng thái, số lần gọi provider,
+  breaker → CSV.
+- `storageBench.js`: S0, trần PUT / GET của storage.
+- `report.js`: sinh `docs/loadtest/results.md` và biểu đồ `docs/loadtest/*.svg` (throughput theo số worker, độ trễ
+  text theo thời gian, độ dài queue, chuyển sang dự phòng); `docs/LOADTEST.md` là phần phân tích viết tay.
 
 ---
 
@@ -2137,3 +2147,49 @@ dương). Logo gốc là ảnh PNG nền trắng; bản dùng trong web vẽ l�
 
 Giữ nguyên các khoá ngắn có tiền tố `sm` trên trình duyệt (`sm_has_session`, kênh `sm-auth`, khoá `sm-auth-refresh`): người
 dùng không nhìn thấy, đổi chỉ thêm việc. Màu giao diện vẫn là teal `#0f766e`, chưa đổi theo màu logo.
+
+### GĐ6 (10/12/2026)
+
+Load test theo mục 18. Kết quả và phân tích: [LOADTEST.md](LOADTEST.md); bảng đầy đủ:
+[loadtest/results.md](loadtest/results.md).
+
+| Chỗ | Thiết kế ban đầu | Khi code | Lý do |
+|---|---|---|---|
+| Nơi chạy | `docker compose --scale` trên stack dev | project Docker riêng `chatshield-lt` (`infra/loadtest/docker-compose.loadtest.yml`): cổng 18080 / 27018 / 6380 / 19000, volume riêng, provider luôn là Mock. Script xoá dữ liệu từ chối chạy nếu không thấy container mongo của project này | Xoá sạch dữ liệu giữa các lượt mà không bao giờ đụng dữ liệu dev; không thể gọi nhầm API tính tiền |
+| Video tổng hợp | `LOADTEST_SYNTHETIC_FRAMES=1` dùng lại một bộ khung | `LOADTEST_SYNTHETIC_FRAMES=N`: N khung JPEG 320×240 **khác nhau** (nhiễu có seed), chỉ thay ffprobe + ffmpeg; tải file, SHA-256, tầng 1, dHash, upload khung, FlowProducer vẫn chạy thật. Producer nối 16 byte ngẫu nhiên vào mỗi file → SHA-256 khác nhau. Worker không chịu khởi động nếu bật chế độ này mà provider ảnh không phải mock | Khung giống hệt nhau thì dHash bỏ hết, mỗi video còn 1 khung; gửi nhiễu tới provider thật là tốn tiền vô ích |
+| Sự cố giữa chừng (S5, S6, S9) | `MOCK_PRIMARY_DOWN=1` | key Redis `mock:control` `{ primaryDown, fallbackDown, failRate }`, worker có Mock đọc lại mỗi giây | Đổi biến môi trường phải khởi động lại worker, không giả lập được "sập giữa chừng" |
+| Storage của stack load test | như dev (volume trên đĩa) | **tmpfs** (RAM). `--disk-storage` chạy đối chứng trên đĩa | Trên đĩa ảo của Docker Desktop, RustFS fsync từng object chung đĩa với Mongo và Redis: dưới tải hỗn hợp PUT tụt từ ~1.000 xuống ~50 lần/giây, bước upload khung của prepare mất 2,3 giây và S1 dừng ở ~65 khung/giây dù có 8 worker. Đó là đo đĩa laptop chứ không đo kiến trúc; production dùng S3 là dịch vụ riêng. Kết quả đối chứng giữ trong LOADTEST.md |
+| Producer | tạo user, phòng, gửi qua socket | user ghi thẳng vào Mongo (bcrypt cost 4), access token 6 giờ tự ký bằng `JWT_ACCESS_SECRET`; phòng tạo qua REST; tin đi đúng đường client (presign → POST file lên storage → `send_message`). Mỗi người giữ ≤ 3 video đang chờ (`pendingPerUser`), tự gửi lại khi gặp `SYSTEM_BUSY` / `TOO_MANY_PENDING` / `RATE_LIMITED` | Đăng nhập 2.000 user đụng rate limit đăng nhập, token 15 phút hết hạn giữa lượt đo. Phần cần đo (gửi → kiểm duyệt → giao) vẫn đi đường thật |
+| Quy mô S1 | 10.000 video mỗi mức worker | 2.000 video × 10 khung mỗi mức 1 / 2 / 4 / 8; 10.000 video ở lượt `--full` với 8 worker | 100.000 khung với 1 worker (~65 khung/giây) mất ~26 phút; 2.000 video đã đủ đạt trạng thái ổn định |
+| Prepare trong S1 | — | 4 `worker-video` × 8 job | Với 2 × 8, bước prepare (~0,4 giây/video) chỉ nuôi được ~400 khung/giây, S1 ở 8 worker sẽ đo tầng prepare chứ không phải tầng khung |
+| S3 | 1 client gửi text 5 tin/giây trong lúc S1 chạy | text 5 tin/giây chạy kèm mọi lượt S1 + lượt riêng `S3-idle` làm mốc; báo cáo thêm p95 của tin gửi sau 15 giây đầu và chuỗi p95 theo từng 5 giây | Tách đợt dồn lúc bắt đầu (300 người cùng gửi 900 video trong vài giây) khỏi trạng thái ổn định |
+| S9 | tắt provider chính 5 phút | 3 phút (giây 60 → 240), đo tiếp 2 phút rồi chờ hàng chờ rút (tối đa 4 phút); `RECHECK_EVERY_MS` = 20 giây trong load test | Đủ để hàng chờ phình rồi rút; đủ ngắn để chạy lại |
+| Kịch bản thêm | S1b nhắc trong chú thích | **S0**: trần PUT / GET của storage. **S1b**: 200 video thật 10 giây 640×360, ffmpeg thật, 1 `worker-video` × 2 | S0 giải thích trần của đường video; S1b đo chi phí prepare mà khung tổng hợp bỏ qua |
+| Cách ly các lượt | — | mỗi lần dựng stack: storage trống; S6 khởi động lại các worker sau khi tắt sự cố | Breaker nằm trong RAM của worker và còn mở ~30 giây sau sự cố: S7 chạy ngay sau S6 từng fail-closed hơn nửa số khung (đúng thiết kế, nhưng làm sai kết quả S7) |
+| Monitor | độ dài queue + số tin theo trạng thái | thêm số lần gọi provider mỗi giây (chính / dự phòng / lỗi), số tin chờ hậu kiểm, số breaker đang mở, giá trị `mock:control` | S5 / S9 cần thấy lúc chuyển sang dự phòng và hàng chờ hậu kiểm |
+| Kiểm bất biến phía client | — | producer theo dõi `new_message` ở người nhận theo `_id`: giao 2 lần (I5), giao tin mà trạng thái cuối không phải `approved` (I1), tin được duyệt mà không tới (mất tin). Trạng thái tin là trạng thái **mới nhất** (`review` → `approved` khi recheck tự duyệt) | Đo bất biến bằng chính phía người dùng nhìn thấy, không chỉ tin vào DB |
+| Báo cáo | `report.js` vẽ biểu đồ vào LOADTEST.md | `report.js` sinh `docs/loadtest/results.md` (bảng đầy đủ = bản xem dạng bảng của mọi biểu đồ), `docs/loadtest/*.svg` (có chế độ tối) và bản sao số liệu `docs/loadtest/data/`; `docs/LOADTEST.md` viết tay, nhúng biểu đồ | Phần phân tích cần câu chữ; số liệu sinh lại được bằng script |
+| `video-prepare` | — | `returnvalue` của job thêm `timings` (ms từng bước: download, extract, dedupe, upload, flow) | Nhờ số này mới thấy bước upload khung là nút thắt khi storage nằm trên đĩa |
+| Web push | — | VAPID để trống trong load test | Đo pipeline kiểm duyệt, không đo push service |
+| **Sửa lỗi:** 502 khi presign | — | Node `keepAliveTimeout` 65 giây (mặc định 5), `headersTimeout` 66 giây; nginx `keepalive_timeout 30s` trong `upstream api` | Load test lộ lỗi: nginx gửi request vào kết nối Node vừa đóng → "Connection reset by peer" → 502. nginx không thử lại POST và còn tạm loại instance đó 10 giây → cả loạt 502 (tới 112 lần presign lỗi trong một lượt S1) |
+
+**Còn để ngỏ:**
+
+- Mọi thứ chạy trên một máy (20 CPU, ~12 GB RAM cho Docker): con số tuyệt đối là của laptop này, không phải
+  năng lực production. Điều đo được là **hình dạng**: tăng theo số worker tới đâu, dừng ở đâu, vì sao.
+- Mock trả lời trong 300 ± 100 ms, không có đuôi dài và không có lỗi lẻ tẻ như provider thật. Quota thật của
+  Rekognition (mục 18.1) vẫn chưa xem trong tài khoản AWS.
+- 2.000 socket của S8 chạy từ một process Node trên máy host, cùng máy với server.
+- Storage trong RAM chỉ hợp cho load test. Nếu tự host storage thật thì phải để trên đĩa riêng, không chung với
+  Mongo / Redis (xem đối chứng trong LOADTEST.md).
+- **Đuôi 5 phút của recheck (S9).** Job recheck / hậu kiểm được đẩy đi trước khi breaker kịp báo mở lên Redis thì
+  gặp provider chính đang sập, và tin đó không được đẩy lại trong `REQUEUE_AFTER_MS` (5 phút): vài tin gửi đầu sự cố
+  được xử lý muộn hơn các tin khác ~2 phút. Cách sửa: job gặp lỗi provider thì xoá mốc `queuedAt` để đợt sau đẩy lại
+  ngay.
+- **Kiểm trùng file đang được kiểm (S4).** Cache hash chỉ có kết quả khi lần kiểm đầu xong, nên 50 file gửi dồn bị
+  kiểm 122 lần. Có thể cho lần gửi cùng hash chờ kết quả của lần đang kiểm.
+- **`send_message` cho video chậm khi gửi dồn (S3, S4).** Ack p50 2,5–3,1 giây khi hàng trăm video được gửi mỗi giây
+  (text lúc ổn định 6–28 ms), kéo theo text gửi cùng lúc chờ 2–4 giây. Handler chạy tuần tự ~8 thao tác MongoDB /
+  Redis / storage cho mỗi tin video; chưa đo tách từng bước.
+- Dừng sớm gần như không tiết kiệm với video 10 khung (2 / 20.000 khung, S1): các khung chạy song song và xong trước
+  khi kết quả vi phạm về.
