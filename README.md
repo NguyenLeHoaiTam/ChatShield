@@ -6,8 +6,8 @@ Thiết kế chi tiết: [docs/DESIGN.md](docs/DESIGN.md).
 **Tiến độ:** GĐ0 (khung hạ tầng), GĐ1 (chat lõi + auth, luồng pending → publish), GĐ2 (pipeline
 kiểm duyệt text / ảnh / video với provider giả lập), GĐ3 (adapter OpenAI / Qwen3Guard / Rekognition /
 Sightengine, Qwen3Guard tự host, job recheck + postcheck, dataset + `npm run eval`), GĐ4 (API admin), GĐ5
-(frontend React + web push) và GĐ6 (load test, [docs/LOADTEST.md](docs/LOADTEST.md)) đã xong. Chỗ làm khác thiết
-kế ghi ở DESIGN 24.
+(frontend React + web push) đã xong. GĐ6: phần load test đã xong ([docs/LOADTEST.md](docs/LOADTEST.md)), còn
+tài liệu luồng tin nhắn (`FLOW.md`) và pipeline kiểm duyệt (`MODERATION.md`). Chỗ làm khác thiết kế ghi ở DESIGN 24.
 
 ## Cần có
 

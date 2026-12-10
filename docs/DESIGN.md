@@ -1,6 +1,6 @@
 # ChatShield: tài liệu thiết kế
 
-> **Trạng thái: v0.8. GĐ0 (khung), GĐ1 (chat lõi + auth), GĐ2 (pipeline + MockProvider), GĐ3 (provider thật, recheck / postcheck, eval vòng 1–2), GĐ4 (API admin), GĐ5 (frontend React + web push) và GĐ6 (load test, kết quả ở [LOADTEST.md](LOADTEST.md)) đã xong: 166 test backend + 12 test frontend xanh, kịch bản end-to-end 28 bước trên trình duyệt qua. Tiếp theo: eval ảnh, mở rộng tầng 1 + bộ test giữ riêng, tài liệu luồng / kiểm duyệt, báo cáo.**
+> **Trạng thái: v0.8. GĐ0 (khung), GĐ1 (chat lõi + auth), GĐ2 (pipeline + MockProvider), GĐ3 (provider thật, recheck / postcheck, eval vòng 1–2), GĐ4 (API admin), GĐ5 (frontend React + web push) đã xong; GĐ6 xong phần load test (kết quả ở [LOADTEST.md](LOADTEST.md)), còn `FLOW.md` và `MODERATION.md`. 166 test backend + 12 test frontend xanh, kịch bản end-to-end 28 bước trên trình duyệt qua. Tiếp theo: eval ảnh với Rekognition thật, mở rộng tầng 1 + bộ test giữ riêng, `FLOW.md` / `MODERATION.md`, báo cáo.**
 > Những chỗ code khác bản thiết kế ban đầu được ghi ở [mục 24](#24-thay-đổi-khi-code).
 > Những chỗ đánh dấu **⟨Qn⟩** là đề xuất của tôi, đang chờ bạn chốt. Danh sách câu hỏi nằm ở [mục 22](#22-câu-hỏi-cần-chốt).
 > Thông tin về provider (nhãn, giới hạn, quota) đã đối chiếu tài liệu chính thức ngày 27/11/2026, nguồn ở [mục 23](#23-nguồn-đã-kiểm-tra).
