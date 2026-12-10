@@ -38,6 +38,13 @@ services:
     ports: !override ["127.0.0.1:6380:6379"]
   storage:
     ports: !override ["127.0.0.1:19000:9000"]
+    # Dữ liệu storage nằm trong RAM. Ghi xuống đĩa ảo của Docker Desktop, RustFS fsync từng object trên CÙNG đĩa
+    # với Mongo và Redis: dưới tải hỗn hợp PUT tụt từ ~1.000/giây xuống ~50/giây và thành nút thắt của cả đường
+    # video (đo ở docs/LOADTEST.md). Production dùng S3 là dịch vụ riêng nên load test không nên đo đĩa laptop.
+    # Đối chứng với đĩa: thêm -f infra/loadtest/storage-disk.yml (run.js --disk-storage).
+    volumes: !reset []
+    tmpfs:
+      - /data:size=6g,uid=10001,gid=10001,mode=0750 # RustFS chạy bằng user rustfs (10001)
   nginx:
     ports: !override ["127.0.0.1:18080:80"]
 

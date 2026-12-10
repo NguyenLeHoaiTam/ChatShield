@@ -104,6 +104,9 @@ class Tracker {
       approved.filter((r) => r.kind === kind && r.messageId && this.deliveries.has(r.messageId)).map((r) => this.deliveries.get(r.messageId).firstAt - r.tSend);
 
     const kinds = [...new Set(recs.map((r) => r.kind))];
+    // Lý do lỗi gửi, gom theo 80 ký tự đầu
+    const errors = {};
+    for (const r of recs) if (r.error) errors[String(r.error).slice(0, 80)] = (errors[String(r.error).slice(0, 80)] ?? 0) + 1;
     return {
       sent: recs.length,
       byStatus,
@@ -111,6 +114,7 @@ class Tracker {
       latencyMs: Object.fromEntries(kinds.map((k) => [k, { sendToFinal: stats(lat(k, 'tSend', 'tFinal')), sendToReceiver: stats(recvLat(k)) }])),
       delivery: { approved: approved.length, delivered: this.deliveries.size, missing, duplicates, deliveredNotApproved, unknownDeliveries },
       typingReceived: this.typing,
+      errors,
     };
   }
 
@@ -125,6 +129,7 @@ class Tracker {
       sendToReceiver: r.messageId && this.deliveries.has(r.messageId) && r.tSend ? this.deliveries.get(r.messageId).firstAt - r.tSend : '',
       status: r.status,
       retries: r.retries,
+      error: r.error ? String(r.error).replace(/[\r\n,]+/g, ' ').slice(0, 200) : '',
     }));
   }
 }

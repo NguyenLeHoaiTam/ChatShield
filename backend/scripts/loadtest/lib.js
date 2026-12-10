@@ -37,10 +37,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // ===== Docker Compose =====
 
 const COMPOSE_FILES = ['-f', 'docker-compose.yml', '-f', 'infra/loadtest/docker-compose.loadtest.yml'];
+// LT_STORAGE=disk: storage ghi xuống volume trên đĩa (đối chứng), mặc định là tmpfs
+const composeFiles = () => [...COMPOSE_FILES, ...(process.env.LT_STORAGE === 'disk' ? ['-f', 'infra/loadtest/storage-disk.yml'] : [])];
 
 /** docker compose -p chatshield-lt ... (cwd = gốc repo để compose đọc .env cho phần nội suy) */
 const compose = (args, { env = {}, quiet = false } = {}) => {
-  const r = spawnSync('docker', ['compose', '-p', PROJECT, ...COMPOSE_FILES, ...args], {
+  const r = spawnSync('docker', ['compose', '-p', PROJECT, ...composeFiles(), ...args], {
     cwd: ROOT,
     env: { ...process.env, ...env },
     stdio: quiet ? 'pipe' : 'inherit',
@@ -81,7 +83,13 @@ const waitHealthy = async (timeoutMs = 120000) => {
  * Bật / đổi quy mô stack. LT_* trong env đổi cấu hình worker (compose tự tạo lại container có env khác).
  * Sau khi đổi số API phải khởi động lại nginx: nginx chỉ phân giải tên `api` lúc khởi động.
  */
-const stackUp = async ({ apis = 2, frameWorkers = 1, videoWorkers = 1, env = {}, build = false } = {}) => {
+const stackUp = async ({ apis = 2, frameWorkers = 1, videoWorkers = 1, env = {}, build = false, freshStorage = true } = {}) => {
+  if (freshStorage) {
+    // Storage trống cho mỗi lượt để các lượt so được với nhau (tmpfs thì tạo lại container là trống;
+    // với --disk-storage thì xoá volume). Chỉ đụng tới project load test.
+    compose(['rm', '-sf', 'storage', 'storage-init'], { quiet: true });
+    docker(['volume', 'rm', '-f', `${PROJECT}_storage-data`]);
+  }
   compose(['up', '-d', ...(build ? ['--build'] : []), '--remove-orphans', '--scale', `api=${apis}`, '--scale', `worker-frame=${frameWorkers}`, '--scale', `worker-video=${videoWorkers}`], {
     env,
   });

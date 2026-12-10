@@ -6,6 +6,7 @@
 //   npm run loadtest -- S1 --quick       số lượng chia 10, để thử nhanh kịch bản
 //   npm run loadtest -- S1 --full        thêm lượt S1 với 10.000 video (8 worker-frame)
 //   npm run loadtest -- S1 --steps=4,8   chỉ chạy vài mức worker-frame của S1 / S2
+//   npm run loadtest -- S1 --disk-storage  đối chứng: storage ghi xuống đĩa thay vì RAM (tmpfs)
 //   npm run loadtest -- --down           tắt và xoá stack load test (kể cả volume)
 //
 // Kết quả: scripts/loadtest/out/<lần chạy>/<kịch bản>/{summary.json, samples.csv, messages.csv}.
@@ -21,10 +22,13 @@ const { sleep, percentile, round } = lib;
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
 const QUICK = flag('quick');
+// --disk-storage: đối chứng, storage ghi xuống đĩa thay vì RAM; tên kịch bản thêm hậu tố -disk
+const DISK = flag('disk-storage');
+if (DISK) process.env.LT_STORAGE = 'disk';
 const n = (x) => (QUICK ? Math.max(10, Math.round(x / 10)) : x);
 
 const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 13);
-const RUN_DIR = path.join(lib.OUT_DIR, `${stamp}${QUICK ? '-quick' : ''}`);
+const RUN_DIR = path.join(lib.OUT_DIR, `${stamp}${QUICK ? '-quick' : ''}${DISK ? '-disk' : ''}`);
 const log = (...a) => console.log(`[${new Date().toLocaleTimeString('vi-VN')}]`, ...a);
 
 // ===== Tổng hợp phía server (MongoDB + queue) =====
@@ -137,7 +141,9 @@ const writeCsv = (file, rows) => {
  * Một lượt đo: xoá dữ liệu cũ → tạo user + phòng → mở socket (vào sẵn phòng) → monitor + tải → chờ mọi tin có
  * trạng thái cuối → tổng hợp. `body` nhận { pairs, textPairs, tracker, t0 } và tự gửi tin.
  */
-const session = async (name, { pairs: nPairs = 0, textPairs: nText = 0, config = {}, drainMs = 600000 }, body) => {
+const session = async (baseName, { pairs: nPairs = 0, textPairs: nText = 0, config: cfg = {}, drainMs = 600000 }, body) => {
+  const name = DISK ? `${baseName}-disk` : baseName;
+  const config = { ...cfg, storage: DISK ? 'disk' : 'tmpfs' };
   log(`▶ ${name}: chuẩn bị ${nPairs} cặp media + ${nText} cặp text`);
   const dir = path.join(RUN_DIR, name);
   fs.mkdirSync(dir, { recursive: true });

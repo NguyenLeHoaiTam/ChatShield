@@ -1,0 +1,7 @@
+# Đối chứng cho load test: storage ghi xuống volume trên đĩa như stack dev (thay cho tmpfs của
+# docker-compose.loadtest.yml). Dùng qua `npm run loadtest -- S1 --disk-storage`.
+services:
+  storage:
+    tmpfs: !reset []
+    volumes: !override
+      - storage-data:/data
