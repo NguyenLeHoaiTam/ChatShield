@@ -107,8 +107,9 @@ const lineChart = ({ title, subtitle, xTitle, yTitle, series, bands = [], xCateg
   parts.push(`<text class="sub" x="${M.left + W / 2}" y="${height - 10}" text-anchor="middle">${esc(xTitle)}</text>`);
   parts.push(`<text class="sub" transform="translate(16 ${M.top + H / 2}) rotate(-90)" text-anchor="middle">${esc(yTitle)}</text>`);
 
-  // Đường + điểm cuối (vòng màu nền 2px) + nhãn cuối đường
-  const ends = [];
+  // Đường + điểm (vòng màu nền 2px) + nhãn trực tiếp
+  const margin = []; // đường chạm mép phải: nhãn ở lề phải
+  const inner = []; // đường kết thúc giữa vùng vẽ (hoặc labelAt 'max'): nhãn ngay cạnh điểm
   series.forEach((s, i) => {
     if (!s.points.length) return;
     const d = s.points.map((p, k) => `${k ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
@@ -116,20 +117,25 @@ const lineChart = ({ title, subtitle, xTitle, yTitle, series, bands = [], xCateg
     if (xCategories) {
       for (const p of s.points) parts.push(`<circle class="s${i} dot" cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5"><title>${esc(`${s.name}: ${xTitle} ${p[0]} → ${fmt(p[1], 1)}`)}</title></circle>`);
     }
-    const last = s.points.at(-1);
-    ends.push({ i, x: X(last[0]), y: Y(last[1]), text: s.label ?? `${s.name}: ${fmt(last[1])}` });
+    const at = s.labelAt === 'max' ? s.points.reduce((a, b) => (b[1] > a[1] ? b : a)) : s.points.at(-1);
+    const e = { x: X(at[0]), y: Y(at[1]), text: s.label ?? `${s.name}: ${fmt(at[1])}` };
+    if (s.labelAt !== 'max' && e.x >= M.left + W - 4) margin.push({ ...e, oy: e.y });
+    else inner.push({ x: e.x + 6, y: e.y - 8, w: e.text.length * 6.6, text: e.text });
   });
   if (endLabels) {
-    // Nhãn cuối đường: đẩy cho khỏi chồng nhau, có đường dẫn mảnh nếu bị dời
-    ends.sort((a, b) => a.y - b.y);
-    for (let k = 1; k < ends.length; k += 1) if (ends[k].y - ends[k - 1].y < 15) ends[k].y = ends[k - 1].y + 15;
-    for (const e of ends) {
-      const s = series[e.i];
-      const ly = e.y;
-      const last = s.points.at(-1);
-      const oy = Y(last[1]);
-      if (Math.abs(ly - oy) > 2) parts.push(`<line class="leader" x1="${e.x + 6}" y1="${oy}" x2="${M.left + W + 8}" y2="${ly}"/>`);
-      parts.push(`<text class="lbl" x="${M.left + W + 12}" y="${ly + 4}">${esc(e.text)}</text>`);
+    margin.sort((a, b) => a.y - b.y);
+    for (let k = 1; k < margin.length; k += 1) if (margin[k].y - margin[k - 1].y < 15) margin[k].y = margin[k - 1].y + 15;
+    for (const e of margin) {
+      if (Math.abs(e.y - e.oy) > 2) parts.push(`<line class="leader" x1="${e.x + 6}" y1="${e.oy}" x2="${M.left + W + 8}" y2="${e.y}"/>`);
+      parts.push(`<text class="lbl" x="${M.left + W + 12}" y="${e.y + 4}">${esc(e.text)}</text>`);
+    }
+    // Nhãn trong vùng vẽ: không tràn mép phải, không chồng lên nhau (đẩy lên trên)
+    const done = [];
+    for (const e of inner.sort((a, b) => b.y - a.y)) {
+      if (e.x + e.w > width - 8) e.x = width - 8 - e.w;
+      while (done.some((q) => Math.abs(q.y - e.y) < 15 && e.x < q.x + q.w && q.x < e.x + e.w)) e.y -= 15;
+      done.push(e);
+      parts.push(`<text class="lbl" x="${e.x}" y="${e.y}">${esc(e.text)}</text>`);
     }
   }
   // Chú giải (≥ 2 chuỗi): vạch màu + tên, chữ màu chữ
@@ -203,7 +209,7 @@ const charts = (runs) => {
         const rows = every(runs[`S1-w${w}`].samples, 2);
         const lastBusy = rows.findLastIndex((r) => r.q_frame_wait > 0 || r.q_frame_active > 0);
         const pts = rows.slice(0, Math.min(rows.length, lastBusy + 2)).map((r) => [r.t, r.q_frame_wait]);
-        return { name: `${w} worker`, points: pts, label: `${w} worker: xong ở ${fmt(pts.at(-1)?.[0])} s` };
+        return { name: `${w} worker`, points: pts, labelAt: 'max', label: `${w} worker, xong ở ${fmt(pts.at(-1)?.[0])} s` };
       }),
     });
   }
