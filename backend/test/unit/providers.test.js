@@ -1,7 +1,15 @@
 require('../helpers/env');
 const { describe, test, mock } = require('node:test');
 const assert = require('node:assert/strict');
-const { parseText, parseName, createMockProvider } = require('../../src/moderation/providers/mock');
+const { parseText, parseName, createMockProvider, setMockOverrides, getMockOverrides, startMockControl, CONTROL_KEY } = require('../../src/moderation/providers/mock');
+
+const waitUntil = async (cond, timeoutMs = 1000) => {
+  const end = Date.now() + timeoutMs;
+  while (!cond()) {
+    if (Date.now() > end) throw new Error('waitUntil: hết giờ');
+    await new Promise((r) => setTimeout(r, 2)); // eslint-disable-line no-await-in-loop
+  }
+};
 const { guardProvider } = require('../../src/moderation/providers/breaker');
 const { ProviderError, AllProvidersFailedError, InvalidMediaError } = require('../../src/moderation/providers/errors');
 const tier2 = require('../../src/moderation/pipeline/tier2');
@@ -38,6 +46,67 @@ describe('MockProvider (9.6)', () => {
     await assert.rejects(primary.moderateText('[[error:429]]'), (e) => e.code === 'RATE_LIMITED' && e.httpStatus === 429);
     assert.deepEqual((await fallback.moderateText('[[error:429]]')).labels, []);
     await assert.rejects(fallback.moderateText('[[error:all]]'), (e) => e.code === 'UNAVAILABLE');
+  });
+
+  test('mock:control (load test): bật / tắt sự cố lúc đang chạy, JSON hỏng thì giữ giá trị cũ', async () => {
+    const primary = createMockProvider({ role: 'primary' });
+    const fallback = createMockProvider({ role: 'fallback' });
+    let value = JSON.stringify({ primaryDown: true });
+    const redis = { get: async (key) => (key === CONTROL_KEY ? value : null) };
+    const stop = startMockControl(redis, 5);
+    try {
+      await waitUntil(() => getMockOverrides().primaryDown === true);
+      await assert.rejects(primary.moderateText('xin chào'), (e) => e.code === 'UNAVAILABLE');
+      assert.deepEqual((await fallback.moderateText('xin chào')).labels, []);
+
+      value = JSON.stringify({ primaryDown: true, fallbackDown: true });
+      await waitUntil(() => getMockOverrides().fallbackDown === true);
+      await assert.rejects(fallback.moderateImage(Buffer.alloc(1), { hints: { name: 'a.png' } }), (e) => e.code === 'UNAVAILABLE');
+
+      value = '{hỏng';
+      await new Promise((r) => setTimeout(r, 20));
+      assert.equal(getMockOverrides().fallbackDown, true);
+
+      value = null; // xoá key → quay về theo env (MOCK_PRIMARY_DOWN=0 trong test)
+      await waitUntil(() => Object.keys(getMockOverrides()).length === 0);
+      assert.deepEqual((await primary.moderateText('xin chào')).labels, []);
+    } finally {
+      stop();
+    }
+  });
+
+  test('setMockOverrides bỏ giá trị sai kiểu / ngoài khoảng', () => {
+    setMockOverrides({ primaryDown: 'yes', failRate: 2, fallbackDown: false });
+    assert.deepEqual(getMockOverrides(), { fallbackDown: false });
+    setMockOverrides(null);
+    assert.deepEqual(getMockOverrides(), {});
+  });
+});
+
+describe('Khung hình tổng hợp cho load test (18.2)', () => {
+  const { dhash, hamming } = require('../../src/moderation/media/dhash');
+  const { writeSyntheticFrames, assertSyntheticFramesSafe } = require('../../src/moderation/media/synthetic');
+
+  test('N khung JPEG khác hẳn nhau (dHash không bỏ khung nào), cùng dạng với extractFrames', async () => {
+    const os = require('node:os');
+    const fs = require('node:fs/promises');
+    const path = require('node:path');
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sm-syn-'));
+    try {
+      const frames = await writeSyntheticFrames(dir, 5);
+      assert.deepEqual(frames.map((f) => [f.index, f.tMs]), [[0, 0], [1, 1000], [2, 2000], [3, 3000], [4, 4000]]);
+      const hashes = await Promise.all(frames.map((f) => dhash(f.file)));
+      for (let i = 1; i < hashes.length; i += 1) assert.ok(hamming(hashes[i], hashes[i - 1]) > 4, `khung ${i} gần trùng khung trước`);
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('chỉ cho bật khi provider ảnh là Mock (khung tổng hợp không phải nội dung thật)', () => {
+    assert.doesNotThrow(() => assertSyntheticFramesSafe({ LOADTEST_SYNTHETIC_FRAMES: 0, MOD_IMAGE_PRIMARY: 'rekognition', MOD_IMAGE_FALLBACK: 'sightengine' }));
+    assert.doesNotThrow(() => assertSyntheticFramesSafe({ LOADTEST_SYNTHETIC_FRAMES: 10, MOD_IMAGE_PRIMARY: 'mock', MOD_IMAGE_FALLBACK: 'none' }));
+    assert.throws(() => assertSyntheticFramesSafe({ LOADTEST_SYNTHETIC_FRAMES: 10, MOD_IMAGE_PRIMARY: 'rekognition', MOD_IMAGE_FALLBACK: 'mock' }), /chỉ dùng được/);
+    assert.throws(() => assertSyntheticFramesSafe({ LOADTEST_SYNTHETIC_FRAMES: 10, MOD_IMAGE_PRIMARY: 'mock', MOD_IMAGE_FALLBACK: 'sightengine' }), /chỉ dùng được/);
   });
 });
 

@@ -60,6 +60,7 @@ const defaults = {
   FRAME_BACKLOG_MAX: '20000',
   VIDEO_BACKLOG_MAX: '2000',
   VIDEO_SCENE_DETECT: '0',
+  LOADTEST_SYNTHETIC_FRAMES: '0',
   // Retry nhanh để test "cả hai provider lỗi" không phải chờ 2 s + 4 s
   JOB_BACKOFF_MS: '100',
   BULL_LOCK_MS: '30000',

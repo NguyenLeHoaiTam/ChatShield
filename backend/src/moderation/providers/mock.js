@@ -11,10 +11,50 @@
 //   block-<danh mục>, review-<danh mục>, score-<danh mục>-<điểm>, error-<mã>, error-all
 //   thêm @<giây> → chỉ khung hình ở giây đó (vd "clip-block-violence@12.mp4")
 // Env: MOCK_LATENCY_MS ± MOCK_JITTER_MS, MOCK_FAIL_RATE (lỗi ngẫu nhiên), MOCK_PRIMARY_DOWN=1.
+// Điều khiển lúc đang chạy (load test S5 / S6 / S9, DESIGN 18.2): key Redis `mock:control` chứa JSON
+// { primaryDown?, fallbackDown?, failRate? } ghi đè env; worker đọc lại mỗi giây (startMockControl).
+// Xoá key thì quay về theo env. Chỉ Mock đọc key này, provider thật không bị ảnh hưởng.
 const env = require('../../config/env');
 const { ProviderError } = require('./errors');
 
 const SCORES = { block: 0.95, review: 0.6, allow: 0.01 };
+
+const CONTROL_KEY = 'mock:control';
+let overrides = {};
+
+/** @param {{ primaryDown?: boolean, fallbackDown?: boolean, failRate?: number } | null} o */
+const setMockOverrides = (o) => {
+  const next = {};
+  if (typeof o?.primaryDown === 'boolean') next.primaryDown = o.primaryDown;
+  if (typeof o?.fallbackDown === 'boolean') next.fallbackDown = o.fallbackDown;
+  if (Number.isFinite(o?.failRate) && o.failRate >= 0 && o.failRate <= 1) next.failRate = o.failRate;
+  overrides = next;
+};
+
+const getMockOverrides = () => ({ ...overrides });
+
+/**
+ * Đọc `mock:control` mỗi everyMs. JSON hỏng = bỏ qua (giữ giá trị cũ), không làm chết worker.
+ * @returns {() => void} hàm dừng
+ */
+const startMockControl = (redis, everyMs = 1000) => {
+  const poll = async () => {
+    const raw = await redis.get(CONTROL_KEY);
+    if (raw === null) return setMockOverrides(null);
+    try {
+      return setMockOverrides(JSON.parse(raw));
+    } catch {
+      return undefined;
+    }
+  };
+  const timer = setInterval(() => poll().catch(() => {}), everyMs);
+  timer.unref();
+  poll().catch(() => {});
+  return () => {
+    clearInterval(timer);
+    setMockOverrides(null);
+  };
+};
 
 const errorFor = (code, provider) => {
   switch (code) {
@@ -97,8 +137,11 @@ const createMockProvider = ({ role }) => {
     const jitter = env.MOCK_JITTER_MS ? Math.round((Math.random() * 2 - 1) * env.MOCK_JITTER_MS) : 0;
     await sleep(Math.max(0, env.MOCK_LATENCY_MS + jitter), signal);
 
-    if (role === 'primary' && env.MOCK_PRIMARY_DOWN) throw new ProviderError('UNAVAILABLE', 'mock: provider chính đang sập (MOCK_PRIMARY_DOWN)', { provider: name, httpStatus: 503 });
-    if (env.MOCK_FAIL_RATE > 0 && Math.random() < env.MOCK_FAIL_RATE) throw new ProviderError('UNAVAILABLE', 'mock: lỗi ngẫu nhiên (MOCK_FAIL_RATE)', { provider: name, httpStatus: 503 });
+    const primaryDown = overrides.primaryDown ?? env.MOCK_PRIMARY_DOWN;
+    const failRate = overrides.failRate ?? env.MOCK_FAIL_RATE;
+    if (role === 'primary' && primaryDown) throw new ProviderError('UNAVAILABLE', 'mock: provider chính đang sập (MOCK_PRIMARY_DOWN)', { provider: name, httpStatus: 503 });
+    if (role === 'fallback' && overrides.fallbackDown) throw new ProviderError('UNAVAILABLE', 'mock: provider dự phòng đang sập (mock:control)', { provider: name, httpStatus: 503 });
+    if (failRate > 0 && Math.random() < failRate) throw new ProviderError('UNAVAILABLE', 'mock: lỗi ngẫu nhiên (MOCK_FAIL_RATE)', { provider: name, httpStatus: 503 });
     if (parsed.error && (parsed.error.scope === 'all' || role === 'primary')) throw errorFor(parsed.error.code, name);
 
     return { provider: name, modelVersion: `mock-1@${role}`, labels: parsed.labels, units: 1, latencyMs: Date.now() - started, raw: { role } };
@@ -113,4 +156,4 @@ const createMockProvider = ({ role }) => {
   };
 };
 
-module.exports = { createMockProvider, parseText, parseName };
+module.exports = { createMockProvider, parseText, parseName, setMockOverrides, getMockOverrides, startMockControl, CONTROL_KEY };

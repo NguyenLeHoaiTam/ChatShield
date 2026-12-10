@@ -141,6 +141,8 @@ const load = () => {
     FRAME_BACKLOG_MAX: int('FRAME_BACKLOG_MAX', 20000),
     VIDEO_BACKLOG_MAX: int('VIDEO_BACKLOG_MAX', 2000),
     VIDEO_SCENE_DETECT: bool('VIDEO_SCENE_DETECT', false),
+    // CHỈ load test (DESIGN 18.2): > 0 thì video-prepare bỏ ffmpeg, dùng N khung dựng sẵn. Chỉ chạy với Mock
+    LOADTEST_SYNTHETIC_FRAMES: int('LOADTEST_SYNTHETIC_FRAMES', 0),
     // BullMQ: backoff mũ bắt đầu từ JOB_BACKOFF_MS; lock / stalled để phát hiện worker chết (9.7)
     JOB_BACKOFF_MS: int('JOB_BACKOFF_MS', 2000),
     BULL_LOCK_MS: int('BULL_LOCK_MS', 30000),

@@ -6,6 +6,7 @@
 //   5. upload khung lên S3 (worker-frame ở máy khác phải đọc được)
 //   6. FlowProducer: cha video-decide, con là các job frame chạy song song
 // Backpressure: mod-frame đang chờ > FRAME_BACKLOG_MAX → hoãn job này 10 giây.
+// Load test: LOADTEST_SYNTHETIC_FRAMES=N thay bước 2–3 bằng N khung dựng sẵn (media/synthetic.js, chỉ với Mock).
 const os = require('node:os');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -16,6 +17,7 @@ const storage = require('../../services/storageService');
 const hashCache = require('../../moderation/tier1/hashCache');
 const { sniffFile } = require('../../moderation/media/sniff');
 const { probe, extractFrames } = require('../../moderation/media/ffmpeg');
+const { syntheticInfo, writeSyntheticFrames } = require('../../moderation/media/synthetic');
 const { dhash, hamming } = require('../../moderation/media/dhash');
 const { hashOutcome } = require('../../moderation/pipeline/image');
 const { invalidMedia } = require('../../moderation/pipeline/outcome');
@@ -49,9 +51,10 @@ const prepare = async (ctx, msg, { attempt, dir, started }) => {
   const hit = await hashCache.lookup(dl.sha256, thresholdsVersion);
   if (hit) return { ...hashOutcome(hit, base), media };
 
+  const synthetic = env.LOADTEST_SYNTHETIC_FRAMES;
   let info;
   try {
-    info = await probe(input);
+    info = synthetic > 0 ? syntheticInfo(synthetic) : await probe(input);
   } catch {
     return { ...invalidMedia('CORRUPT', 'Video bị hỏng, không đọc được', base), media };
   }
@@ -66,13 +69,16 @@ const prepare = async (ctx, msg, { attempt, dir, started }) => {
 
   let frames;
   try {
-    frames = await extractFrames(input, dir, {
-      fps: lim.frames.fps,
-      maxWidth: lim.frames.maxWidth,
-      quality: lim.frames.jpegQuality,
-      durationSec: info.durationSec,
-      sceneThreshold: env.VIDEO_SCENE_DETECT ? lim.frames.sceneThreshold : null,
-    });
+    frames =
+      synthetic > 0
+        ? await writeSyntheticFrames(dir, synthetic)
+        : await extractFrames(input, dir, {
+            fps: lim.frames.fps,
+            maxWidth: lim.frames.maxWidth,
+            quality: lim.frames.jpegQuality,
+            durationSec: info.durationSec,
+            sceneThreshold: env.VIDEO_SCENE_DETECT ? lim.frames.sceneThreshold : null,
+          });
   } catch {
     return { ...invalidMedia('CORRUPT', 'Video bị hỏng, không giải mã được', base), media };
   }

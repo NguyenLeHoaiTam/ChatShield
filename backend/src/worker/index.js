@@ -10,6 +10,8 @@ const { createRedis, waitReady } = require('../config/redis');
 const { createQueues } = require('../services/queueService');
 const { getModerationConfig } = require('../moderation/config');
 const { createProviders, startBreakerReporter } = require('../moderation/providers');
+const { startMockControl } = require('../moderation/providers/mock');
+const { assertSyntheticFramesSafe } = require('../moderation/media/synthetic');
 const { createRuleStore } = require('../moderation/tier1/ruleStore');
 const { createEmitter } = require('./emitter');
 const logger = require('../utils/logger');
@@ -49,6 +51,7 @@ const startWorker = async ({ queues = env.WORKER_QUEUES } = {}) => {
   if (unknown.length) throw new Error(`WORKER_QUEUES có queue chưa có processor: ${unknown.join(', ')}`);
   const needs = needsOf(queues);
   assertNoMockInProd(needs);
+  if (queues.includes('mod-video')) assertSyntheticFramesSafe(env);
   // Cấu hình ngưỡng / luật sai → dừng ngay, không chạy với cấu hình nửa vời (9.7)
   const cfg = getModerationConfig();
   const providers = createProviders({ kinds: ['text', 'image'].filter((k) => needs.has(k)), cfg });
@@ -86,6 +89,9 @@ const startWorker = async ({ queues = env.WORKER_QUEUES } = {}) => {
     await ctx.ruleStore.start();
   }
   const stopReporter = Object.keys(providers).length ? startBreakerReporter(redis, providers, workerId) : () => {};
+  // Mock đọc `mock:control` để load test bật / tắt sự cố lúc đang chạy (S5, S6, S9). Provider thật không đọc
+  const usesMock = Object.values(providers).some((pair) => [pair.primary, pair.fallback].some((p) => p?.name === 'mock'));
+  const stopMockControl = usesMock ? startMockControl(redis) : () => {};
 
   const workers = queues.map((name) => {
     const def = PROCESSORS[name];
@@ -121,6 +127,7 @@ const startWorker = async ({ queues = env.WORKER_QUEUES } = {}) => {
   const close = async () => {
     await Promise.allSettled(workers.map((w) => w.close()));
     stopReporter();
+    stopMockControl();
     ctx.ruleStore?.stop();
     await Promise.allSettled([ctx.flow?.close(), ctx.queues.close()]);
     await Promise.allSettled([...connections, redis, queueConn].map((c) => c.quit()));
