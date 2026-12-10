@@ -30,6 +30,11 @@ const startApi = async ({ port = env.PORT } = {}) => {
   const ctx = { redis, queues: createQueues(queueConn), limiters: createLimiters(redis), emitter: null };
   const app = createApp(ctx);
   const server = http.createServer(app);
+  // Giữ kết nối keep-alive LÂU HƠN nginx (keepalive_timeout 30s trong upstream api). Mặc định của Node là 5 giây:
+  // nginx gửi request vào đúng kết nối Node vừa đóng → "Connection reset by peer" → 502, và nginx không thử lại
+  // POST (vd /media/presign). Lỗi này lộ ra khi load test (docs/LOADTEST.md).
+  server.keepAliveTimeout = 65000;
+  server.headersTimeout = 66000; // phải lớn hơn keepAliveTimeout
   const { io, stop, drain } = createSocketServer(server, ctx, { pubClient, subClient });
 
   await new Promise((resolve, reject) => {
