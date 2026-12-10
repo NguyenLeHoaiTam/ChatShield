@@ -30,7 +30,8 @@ class Tracker {
     const done = new Promise((r) => {
       resolve = r;
     });
-    const rec = { cmid, ...info, tSend: null, tAck: null, tFinal: null, status: null, messageId: null, retries: 0, error: null, done, resolve };
+    // status: trạng thái MỚI NHẤT (review có thể thành approved nhờ recheck / admin); firstStatus + tFinal: kết quả đầu tiên
+    const rec = { cmid, ...info, tSend: null, tAck: null, tFinal: null, status: null, firstStatus: null, messageId: null, retries: 0, error: null, done, resolve };
     this.records.set(cmid, rec);
     return rec;
   }
@@ -41,11 +42,18 @@ class Tracker {
     this.byId.set(rec.messageId, rec);
   }
 
+  /** Kết quả đầu tiên chốt độ trễ; các lần sau (vd review → approved) chỉ cập nhật trạng thái mới nhất */
   finish(rec, status, error = null) {
-    if (rec.status) return;
-    rec.status = status; // eslint-disable-line no-param-reassign
-    rec.error = error; // eslint-disable-line no-param-reassign
-    rec.tFinal = Date.now(); // eslint-disable-line no-param-reassign
+    /* eslint-disable no-param-reassign */
+    if (rec.firstStatus) {
+      if (FINAL.has(status)) rec.status = status;
+      return;
+    }
+    rec.status = status;
+    rec.firstStatus = status;
+    rec.error = error;
+    rec.tFinal = Date.now();
+    /* eslint-enable no-param-reassign */
     rec.resolve();
   }
 
@@ -70,20 +78,28 @@ class Tracker {
 
   /** Chờ mọi tin có trạng thái cuối, tối đa timeoutMs; tin còn lại tính là 'timeout' (mất / kẹt) */
   async drain(timeoutMs) {
-    const pending = [...this.records.values()].filter((r) => !r.status);
+    const pending = [...this.records.values()].filter((r) => !r.firstStatus);
     let timer;
     const timeout = new Promise((r) => {
       timer = setTimeout(r, timeoutMs);
     });
     await Promise.race([Promise.all(pending.map((r) => r.done)), timeout]);
     clearTimeout(timer); // không để timer giữ process sống sau khi đã xong
-    for (const r of this.records.values()) if (!r.status) this.finish(r, 'timeout');
+    for (const r of this.records.values()) if (!r.firstStatus) this.finish(r, 'timeout');
   }
 
-  summary() {
+  /**
+   * @param {object} [o]
+   * @param {number} [o.warmupMs]  độ trễ "ổn định" chỉ tính tin gửi sau mốc này (bỏ đợt dồn lúc mọi người cùng bắt đầu gửi)
+   * @param {number} [o.binMs]     độ rộng mỗi ô của chuỗi độ trễ theo thời gian
+   */
+  summary({ warmupMs = 15000, binMs = 5000 } = {}) {
     const recs = [...this.records.values()];
     const byStatus = {};
     for (const r of recs) byStatus[r.status ?? 'none'] = (byStatus[r.status ?? 'none'] ?? 0) + 1;
+    // Tin đổi trạng thái sau kết quả đầu tiên, vd "review→approved" (recheck tự duyệt khi provider chính sống lại)
+    const transitions = {};
+    for (const r of recs) if (r.firstStatus && r.status !== r.firstStatus) transitions[`${r.firstStatus}→${r.status}`] = (transitions[`${r.firstStatus}→${r.status}`] ?? 0) + 1;
     const lat = (kind, from, to) =>
       recs.filter((r) => r.kind === kind && r[from] && r[to] && r.status !== 'send_error').map((r) => r[to] - r[from]);
     const stats = (xs) => ({ n: xs.length, p50: percentile(xs, 50), p95: percentile(xs, 95), p99: percentile(xs, 99), max: xs.length ? Math.max(...xs) : null });
@@ -104,14 +120,30 @@ class Tracker {
       approved.filter((r) => r.kind === kind && r.messageId && this.deliveries.has(r.messageId)).map((r) => this.deliveries.get(r.messageId).firstAt - r.tSend);
 
     const kinds = [...new Set(recs.map((r) => r.kind))];
+    const steady = (kind) =>
+      recs.filter((r) => r.kind === kind && r.tSend && r.tFinal && r.status !== 'send_error' && r.tSend - this.t0 >= warmupMs).map((r) => r.tFinal - r.tSend);
+    // Chuỗi theo thời gian gửi: mỗi ô binMs có n, p50, p95 của gửi → kết quả
+    const series = (kind) => {
+      const bins = new Map();
+      for (const r of recs) {
+        if (r.kind !== kind || !r.tSend || !r.tFinal || r.status === 'send_error') continue;
+        const b = Math.floor((r.tSend - this.t0) / binMs) * binMs;
+        if (!bins.has(b)) bins.set(b, []);
+        bins.get(b).push(r.tFinal - r.tSend);
+      }
+      return [...bins.entries()].sort((a, b) => a[0] - b[0]).map(([t, xs]) => ({ t: t / 1000, n: xs.length, p50: percentile(xs, 50), p95: percentile(xs, 95) }));
+    };
     // Lý do lỗi gửi, gom theo 80 ký tự đầu
     const errors = {};
     for (const r of recs) if (r.error) errors[String(r.error).slice(0, 80)] = (errors[String(r.error).slice(0, 80)] ?? 0) + 1;
     return {
       sent: recs.length,
       byStatus,
+      transitions,
       retries: recs.reduce((s, r) => s + r.retries, 0),
-      latencyMs: Object.fromEntries(kinds.map((k) => [k, { sendToFinal: stats(lat(k, 'tSend', 'tFinal')), sendToReceiver: stats(recvLat(k)) }])),
+      latencyMs: Object.fromEntries(kinds.map((k) => [k, { sendToFinal: stats(lat(k, 'tSend', 'tFinal')), sendToReceiver: stats(recvLat(k)), steadyToFinal: stats(steady(k)) }])),
+      warmupMs,
+      series: { text: series('text') },
       delivery: { approved: approved.length, delivered: this.deliveries.size, missing, duplicates, deliveredNotApproved, unknownDeliveries },
       typingReceived: this.typing,
       errors,
@@ -128,6 +160,7 @@ class Tracker {
       sendToFinal: r.tFinal && r.tSend ? r.tFinal - r.tSend : '',
       sendToReceiver: r.messageId && this.deliveries.has(r.messageId) && r.tSend ? this.deliveries.get(r.messageId).firstAt - r.tSend : '',
       status: r.status,
+      firstStatus: r.firstStatus,
       retries: r.retries,
       error: r.error ? String(r.error).replace(/[\r\n,]+/g, ' ').slice(0, 200) : '',
     }));

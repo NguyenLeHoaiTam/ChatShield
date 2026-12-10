@@ -28,11 +28,11 @@ const parseCsv = (text) => {
 
 const load = (dirs) => {
   const runs = {};
-  let storage = null;
+  const storage = {};
   for (const dir of dirs) {
     for (const name of fs.readdirSync(dir)) {
       const st = path.join(dir, name, 'storage.json');
-      if (fs.existsSync(st)) storage = { dir: path.join(dir, name), name, data: JSON.parse(fs.readFileSync(st, 'utf8')) };
+      if (fs.existsSync(st)) storage[name] = { dir: path.join(dir, name), name, data: JSON.parse(fs.readFileSync(st, 'utf8')) };
       const sp = path.join(dir, name, 'summary.json');
       if (!fs.existsSync(sp)) continue;
       const samplesPath = path.join(dir, name, 'samples.csv');
@@ -187,8 +187,8 @@ const charts = (runs) => {
       yTitle: 'Khung / giây',
       xCategories: steps,
       series: [
-        { name: 'Không giới hạn TPS (S1)', points: thr('S1') },
-        { name: 'FRAME_TPS = 50, giả lập quota (S2)', points: thr('S2') },
+        { name: 'Không giới hạn TPS (S1)', points: thr('S1'), label: `S1: ${fmt(thr('S1').at(-1)?.[1])} khung/s` },
+        { name: 'FRAME_TPS = 50, giả lập quota (S2)', points: thr('S2'), label: `S2: ${fmt(thr('S2').at(-1)?.[1])} khung/s` },
       ].filter((s) => s.points.length),
     });
   }
@@ -205,6 +205,37 @@ const charts = (runs) => {
         const pts = rows.slice(0, Math.min(rows.length, lastBusy + 2)).map((r) => [r.t, r.q_frame_wait]);
         return { name: `${w} worker`, points: pts, label: `${w} worker: xong ở ${fmt(pts.at(-1)?.[0])} s` };
       }),
+    });
+  }
+  const textRuns = [['S3-idle', 'Hệ thống rảnh (S3)'], ['S1-w8', 'Đang kiểm video, 8 worker-frame (S1)']].filter(([k]) => runs[k]?.summary.producer.series?.text?.length);
+  if (textRuns.length) {
+    const s1 = runs['S1-w8']?.summary.config;
+    out['text-latency.svg'] = lineChart({
+      title: 'Độ trễ tin text p95 (gửi → có kết quả) theo thời gian',
+      subtitle: s1 ? `Mỗi điểm: p95 của tin gửi trong 5 giây. S1: ${fmt(s1.videos)} video, mỗi người gửi 3 video cùng lúc từ giây 0` : 'Mỗi điểm: p95 của tin gửi trong 5 giây',
+      xTitle: 'Thời điểm gửi, tính từ lúc bắt đầu (giây)',
+      yTitle: 'Độ trễ p95 (ms)',
+      series: textRuns.map(([k, label]) => {
+        const pts = runs[k].summary.producer.series.text.filter((b) => b.n >= 3).map((b) => [b.t, b.p95]);
+        return { name: label, points: pts, label: `${k === 'S3-idle' ? 'Rảnh' : 'S1'}: ${fmt(pts.at(-1)?.[1])} ms` };
+      }),
+    });
+  }
+  if (runs['S1-w8'] && runs['S1-w8-disk']) {
+    const perSec = (k) => {
+      const rows = runs[k].samples;
+      const last = rows.findLastIndex((r) => r.calls_frame > 0);
+      return movingAvg(rows.slice(0, last + 1).map((r) => [r.t, r.calls_frame]));
+    };
+    out['s1-storage.svg'] = lineChart({
+      title: 'Khung hình kiểm duyệt mỗi giây: storage trong RAM và trên đĩa',
+      subtitle: '8 worker-frame, 2.000 video × 10 khung, trung bình trượt 5 giây. Đĩa: RustFS fsync chung đĩa với Mongo, Redis',
+      xTitle: 'Thời gian từ lúc bắt đầu gửi (giây)',
+      yTitle: 'Khung / giây',
+      series: [
+        { name: 'Storage trong RAM (tmpfs)', points: perSec('S1-w8'), label: `RAM: xong ở ${fmt(perSec('S1-w8').at(-1)[0])} s` },
+        { name: 'Storage trên đĩa', points: perSec('S1-w8-disk'), label: `Đĩa: xong ở ${fmt(perSec('S1-w8-disk').at(-1)[0])} s` },
+      ],
     });
   }
   if (runs.S5) {
@@ -258,7 +289,7 @@ const scenarioTitle = {
   'S1b-ffmpeg': 'S1b: chi phí thật của bước prepare (ffmpeg)',
 };
 const titleOf = (name) =>
-  scenarioTitle[name] ??
+  name.endsWith('-disk') ? `${titleOf(name.slice(0, -5))} · đối chứng: storage ghi xuống đĩa` : scenarioTitle[name] ??
   (name.startsWith('S1-full') ? 'S1 (đầy đủ): 10.000 video, 8 worker-frame' : name.startsWith('S1-w') ? `S1: ${name.slice(4)} worker-frame, không giới hạn TPS` : name.startsWith('S2-w') ? `S2: ${name.slice(4)} worker-frame, FRAME_TPS = 50` : name);
 
 const STEP_NAMES = { download: 'tải file + SHA-256 + tầng 1', extract: 'cắt khung', dedupe: 'dHash bỏ khung trùng', upload: 'upload khung', flow: 'tạo job (FlowProducer)' };
@@ -271,9 +302,9 @@ const section = (name, run) => {
   const statuses = ['approved', 'blocked', 'review', 'error', 'send_error', 'timeout'];
   lines.push(table(['Phía client', ...statuses, 'gửi lại'], [[`${fmt(p.sent)} tin`, ...statuses.map((k) => fmt(p.byStatus[k] ?? 0)), fmt(p.retries)]]));
   lines.push('');
-  const latRows = Object.entries(p.latencyMs).map(([k, v]) => [k, ms(v.sendToFinal.p50), ms(v.sendToFinal.p95), ms(v.sendToFinal.max), ms(v.sendToReceiver.p50), ms(v.sendToReceiver.p95)]);
+  const latRows = Object.entries(p.latencyMs).map(([k, v]) => [k, ms(v.sendToFinal.p50), ms(v.sendToFinal.p95), ms(v.sendToFinal.max), ms(v.steadyToFinal?.p95), ms(v.sendToReceiver.p50), ms(v.sendToReceiver.p95)]);
   if (latRows.length) {
-    lines.push(table(['Độ trễ (client)', 'gửi → kết quả p50', 'p95', 'max', 'gửi → người nhận p50', 'p95'], latRows));
+    lines.push(table(['Độ trễ (client)', 'gửi → kết quả p50', 'p95', 'max', `p95 sau ${fmt((p.warmupMs ?? 15000) / 1000)} s đầu`, 'gửi → người nhận p50', 'p95'], latRows));
     lines.push('');
   }
   const d = p.delivery;
@@ -307,6 +338,8 @@ const section = (name, run) => {
     s.killed ? `container bị kill: \`${s.killed}\`` : null,
     s.recoveredAtSec ? `hàng chờ rút hết ở giây ${fmt(s.recoveredAtSec)} (còn lại ${fmt(s.leftInQueue)})` : null,
     p.typingReceived ? `"đang nhập…" tới người nhận: ${fmt(p.typingReceived)}` : null,
+    Object.keys(p.transitions ?? {}).length ? `đổi trạng thái sau kết quả đầu tiên: ${Object.entries(p.transitions).map(([k, x]) => `${k} ${fmt(x)}`).join(', ')}` : null,
+    Object.keys(p.errors ?? {}).length ? `lỗi gửi: ${Object.entries(p.errors).map(([k, x]) => `${fmt(x)} × \`${k.replace(/`/g, "'")}\``).join('; ')}` : null,
   ].filter(Boolean);
   lines.push(...extra.map((x) => `- ${x}`), '');
   return lines.join('\n');
@@ -314,7 +347,7 @@ const section = (name, run) => {
 
 const storageSection = ({ data }) =>
   [
-    '### S0: trần của object storage (RustFS một node)',
+    data.storage === 'disk' ? '### S0 (đối chứng): trần của object storage ghi xuống đĩa' : '### S0: trần của object storage (RustFS một node, dữ liệu trong RAM)',
     '',
     `Thời điểm: ${data.at.replace('T', ' ').slice(0, 19)} UTC · đối tượng ${fmt(data.objectBytes / 1000)} KB (cỡ một khung tổng hợp) · ${fmt(data.opsPerLevel)} thao tác mỗi mức · gọi thẳng cổng ${19000} của stack load test`,
     '',
@@ -324,7 +357,7 @@ const storageSection = ({ data }) =>
     '',
   ].join('\n');
 
-const ORDER = ['S1-w1', 'S1-w2', 'S1-w4', 'S1-w8', 'S1-full-w8', 'S2-w1', 'S2-w2', 'S2-w4', 'S2-w8', 'S3-idle', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S1b-ffmpeg'];
+const ORDER = ['S1-w1', 'S1-w2', 'S1-w4', 'S1-w8', 'S1-full-w8', 'S1-w8-disk', 'S2-w1', 'S2-w2', 'S2-w4', 'S2-w8', 'S3-idle', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S1b-ffmpeg'];
 
 const main = () => {
   const dirs = process.argv.slice(2);
@@ -332,9 +365,9 @@ const main = () => {
   const { runs, storage } = load(dirs.map((d) => path.resolve(d)));
   const names = Object.keys(runs).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
   if (!names.length) throw new Error('Không thấy summary.json nào');
-  if (storage) {
-    fs.mkdirSync(path.join(DOCS, 'data', storage.name), { recursive: true });
-    fs.copyFileSync(path.join(storage.dir, 'storage.json'), path.join(DOCS, 'data', storage.name, 'storage.json'));
+  for (const st of Object.values(storage)) {
+    fs.mkdirSync(path.join(DOCS, 'data', st.name), { recursive: true });
+    fs.copyFileSync(path.join(st.dir, 'storage.json'), path.join(DOCS, 'data', st.name, 'storage.json'));
   }
 
   fs.mkdirSync(path.join(DOCS, 'data'), { recursive: true });
@@ -353,7 +386,7 @@ const main = () => {
     '',
     'Cột "Phía client" đếm trạng thái cuối mà người gửi nhận qua `message_status`; `send_error` = server từ chối tin, `timeout` = không có kết quả trong 10 phút (tin mất / kẹt). "Giao 2 lần" và "tới người nhận khi chưa duyệt" đếm `new_message` phía người nhận theo `_id` (bất biến I5, I1).',
     '',
-    ...(storage ? [storageSection(storage)] : []),
+    ...Object.keys(storage).sort().map((k) => storageSection(storage[k])),
     ...names.map((n) => section(n, runs[n])),
   ].join('\n');
   fs.writeFileSync(path.join(DOCS, 'results.md'), md);

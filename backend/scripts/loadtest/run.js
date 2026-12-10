@@ -218,10 +218,10 @@ const FRAMES = 10;
 // --steps=4,8 để chạy lại vài mức worker-frame của S1 / S2
 const stepsArg = args.find((a) => a.startsWith('--steps='));
 const WORKER_STEPS = stepsArg ? stepsArg.slice(8).split(',').map(Number) : [1, 2, 4, 8];
-// Bước prepare của mỗi video tổng hợp: 1 GET + 11 PUT lên storage. Trần PUT của RustFS một node ~300–380/giây (S0)
-// nên đường video dừng ở ~20–25 video/giây dù thêm worker. Đã thử 4 worker-video × 16: tranh chấp storage làm
-// throughput TỤT xuống ~10 video/giây. Giữ 2 × 8 (ổn định, sát trần storage).
-const PREP = { videoWorkers: 2, concurrency: '8' };
+// Bước prepare (tải file, dHash 10 khung, upload 11 object, tạo flow) mất ~0,4 s/video với storage trong RAM.
+// 4 worker-video × 8 job = ~80 video/giây, đủ nuôi 8 worker-frame (8 × 20 job / 0,3 s ≈ 530 khung/giây)
+// để S1 đo tầng khung chứ không phải tầng prepare.
+const PREP = { videoWorkers: 4, concurrency: '8' };
 const synth = (extra = {}) => ({ LT_FRAME_TPS: '0', LT_SYNTHETIC_FRAMES: String(FRAMES), LT_CONCURRENCY_VIDEO: PREP.concurrency, ...extra });
 
 /** S0: trần PUT / GET của object storage (RustFS) — giải thích trần của đường video ở S1 */
@@ -230,9 +230,9 @@ const S0 = async () => {
   await lib.stackUp({ apis: 1, frameWorkers: 1, videoWorkers: 1, env: { LT_FRAME_TPS: '0' } });
   log('▶ S0-storage');
   const result = await benchStorage();
-  const dir = path.join(RUN_DIR, 'S0-storage');
+  const dir = path.join(RUN_DIR, DISK ? 'S0-storage-disk' : 'S0-storage');
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'storage.json'), JSON.stringify({ scenario: 'S0-storage', at: new Date().toISOString(), ...result }, null, 2));
+  fs.writeFileSync(path.join(dir, 'storage.json'), JSON.stringify({ scenario: DISK ? 'S0-storage-disk' : 'S0-storage', storage: DISK ? 'disk' : 'tmpfs', at: new Date().toISOString(), ...result }, null, 2));
   for (const r of result.rows) log(`  song song ${r.concurrency}: PUT ${r.put.opsPerSec}/s (p95 ${r.put.p95} ms), GET ${r.get.opsPerSec}/s (p95 ${r.get.p95} ms)`);
   return [result];
 };
@@ -339,6 +339,9 @@ const S6 = async () => {
     ];
   } finally {
     await lib.setMockControl(null);
+    // Breaker nằm trong RAM từng worker và còn mở ~30 giây sau sự cố: khởi động lại worker để kịch bản sau
+    // (S7) không bắt đầu với breaker đang mở (khung bị fail-closed sang review dù provider đã sống lại)
+    lib.compose(['restart', 'worker-text', 'worker-image', 'worker-frame', 'worker-video'], { quiet: true });
   }
 };
 
@@ -379,8 +382,9 @@ const S8 = async () => {
 /** S9: provider text chính sập 3 phút rồi hoạt động lại; recheck / postcheck tự rút hàng chờ */
 const S9 = async () => {
   await lib.stackUp({ apis: 2, frameWorkers: 1, videoWorkers: 1, env: { LT_FRAME_TPS: '0', LT_RECHECK_EVERY_MS: '20000' } });
-  const outage = { fromSec: 60, toSec: n(240) };
-  const totalSec = outage.toSec + 120;
+  // Sập 3 phút (--quick: 30 giây), rồi đo tiếp 2 phút (--quick: 40 giây) cho hàng chờ rút
+  const outage = QUICK ? { fromSec: 10, toSec: 40 } : { fromSec: 60, toSec: 240 };
+  const totalSec = outage.toSec + (QUICK ? 40 : 120);
   // 30% tin có từ trong watchlist ("bắn", "đánh"…): dự phòng nói "an toàn" vẫn phải chờ provider chính (9.4.4)
   const WATCH = ['tối qua tao bắn rank cả đêm', 'mai đánh cầu lông không mày', 'trận này đập nó tơi bời luôn'];
   const textFor = (i) => (i % 10 < 3 ? `${WATCH[i % WATCH.length]} ${i}` : `lt text ${i} ${crypto.randomBytes(4).toString('hex')}`);
