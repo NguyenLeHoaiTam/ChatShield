@@ -66,12 +66,37 @@ const niceStep = (max, count = 4) => {
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
 };
 
+/** Đoạn thẳng a→b có cắt (hoặc nằm trong) hình chữ nhật r = { x0, x1, y0, y1 } không (Liang–Barsky). */
+const segHitsBox = ([ax, ay], [bx, by], r) => {
+  let t0 = 0;
+  let t1 = 1;
+  const dx = bx - ax;
+  const dy = by - ay;
+  for (const [p, q] of [[-dx, ax - r.x0], [dx, r.x1 - ax], [-dy, ay - r.y0], [dy, r.y1 - ay]]) {
+    if (p === 0) {
+      if (q < 0) return false;
+      continue;
+    }
+    const t = q / p;
+    if (p < 0) {
+      if (t > t1) return false;
+      t0 = Math.max(t0, t);
+    } else {
+      if (t < t0) return false;
+      t1 = Math.min(t1, t);
+    }
+  }
+  return true;
+};
+
 /**
- * Biểu đồ đường một trục. series: [{ name, points: [[x, y]], label? }], bands: [{ from, to, label }] (vùng sự cố).
+ * Biểu đồ đường một trục. series: [{ name, points: [[x, y]], label?, labelAt? }], bands: [{ from, to, label }] (vùng sự cố).
  * xCategories: trục x rời rạc (vd số worker) thay vì liên tục.
+ * labelAt: 'end' (mặc định) | 'max' (giữa, phía trên đỉnh) | { below: y } (cạnh phải đoạn đi xuống, chỗ đường cắt mức y).
+ * rightMargin: lề phải; mặc định chừa chỗ cho nhãn ở lề khi có đường chạm mép phải.
  */
-const lineChart = ({ title, subtitle, xTitle, yTitle, series, bands = [], xCategories = null, yMaxHint = 0, endLabels = true, width = 680, height = 360 }) => {
-  const M = { left: 64, right: endLabels ? 150 : 24, top: 92, bottom: 52 };
+const lineChart = ({ title, subtitle, xTitle, yTitle, series, bands = [], xCategories = null, yMaxHint = 0, endLabels = true, rightMargin, width = 680, height = 360 }) => {
+  const M = { left: 64, right: rightMargin ?? (endLabels ? 150 : 24), top: 92, bottom: 52 };
   const W = width - M.left - M.right;
   const H = height - M.top - M.bottom;
   const allY = series.flatMap((s) => s.points.map((p) => p[1]));
@@ -109,7 +134,7 @@ const lineChart = ({ title, subtitle, xTitle, yTitle, series, bands = [], xCateg
 
   // Đường + điểm (vòng màu nền 2px) + nhãn trực tiếp
   const margin = []; // đường chạm mép phải: nhãn ở lề phải
-  const inner = []; // đường kết thúc giữa vùng vẽ (hoặc labelAt 'max'): nhãn ngay cạnh điểm
+  const inner = []; // nhãn trong vùng vẽ, ngay cạnh điểm neo
   series.forEach((s, i) => {
     if (!s.points.length) return;
     const d = s.points.map((p, k) => `${k ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');
@@ -117,10 +142,16 @@ const lineChart = ({ title, subtitle, xTitle, yTitle, series, bands = [], xCateg
     if (xCategories) {
       for (const p of s.points) parts.push(`<circle class="s${i} dot" cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5"><title>${esc(`${s.name}: ${xTitle} ${p[0]} → ${fmt(p[1], 1)}`)}</title></circle>`);
     }
-    const at = s.labelAt === 'max' ? s.points.reduce((a, b) => (b[1] > a[1] ? b : a)) : s.points.at(-1);
+    const iMax = s.points.reduce((a, p, k) => (p[1] > s.points[a][1] ? k : a), 0);
+    const iBelow = s.labelAt?.below == null ? -1 : s.points.findIndex((p, k) => k > iMax && p[1] <= s.labelAt.below);
+    const at = s.labelAt === 'max' ? s.points[iMax] : iBelow >= 0 ? s.points[iBelow] : s.points.at(-1);
     const e = { x: X(at[0]), y: Y(at[1]), text: s.label ?? `${s.name}: ${fmt(at[1])}` };
-    if (s.labelAt !== 'max' && e.x >= M.left + W - 4) margin.push({ ...e, oy: e.y });
-    else inner.push({ x: e.x + 6, y: e.y - 8, w: e.text.length * 6.6, text: e.text });
+    const w = e.text.length * 6.6; // ước lượng rộng hơn chữ thật một chút: dùng để tránh chồng nhau
+    if (s.labelAt === 'max') inner.push({ x: e.x - w / 2, y: e.y - 10, w, text: e.text, anchor: 'middle' });
+    else if (iBelow >= 0 && e.x + 8 + w <= width - 8) inner.push({ x: e.x + 8, y: e.y + 4, w, text: e.text });
+    else if (iBelow >= 0) inner.push({ x: e.x - 8 - w, y: e.y + 4, w, text: e.text, anchor: 'end' }); // tràn mép phải: sang trái đường
+    else if (e.x >= M.left + W - 4) margin.push({ ...e, oy: e.y });
+    else inner.push({ x: e.x + 6, y: e.y - 8, w, text: e.text });
   });
   if (endLabels) {
     margin.sort((a, b) => a.y - b.y);
@@ -129,13 +160,33 @@ const lineChart = ({ title, subtitle, xTitle, yTitle, series, bands = [], xCateg
       if (Math.abs(e.y - e.oy) > 2) parts.push(`<line class="leader" x1="${e.x + 6}" y1="${e.oy}" x2="${M.left + W + 8}" y2="${e.y}"/>`);
       parts.push(`<text class="lbl" x="${M.left + W + 12}" y="${e.y + 4}">${esc(e.text)}</text>`);
     }
-    // Nhãn trong vùng vẽ: không tràn mép phải, không chồng lên nhau (đẩy lên trên)
+    // Nhãn trong vùng vẽ: không tràn mép phải, không chồng lên nhãn khác, không cắt đường nào.
+    // Thử các vị trí lân cận theo khoảng cách tăng dần; không có chỗ trống thì đẩy lên trên như cũ.
+    const paths = series.map((s) => s.points.map((p) => [X(p[0]), Y(p[1])]));
+    // e.w (6,6 px/ký tự) cố ý rộng để chừa chỗ; khi xét cắt đường dùng độ rộng sát chữ thật hơn, đặt theo neo của nhãn
+    const textBox = (e, x, y) => {
+      const tw = e.text.length * 5.8;
+      const left = e.anchor === 'end' ? x + e.w - tw : e.anchor === 'middle' ? x + (e.w - tw) / 2 : x;
+      return { x0: left - 3, x1: left + tw + 3, y0: y - 12, y1: y + 4 };
+    };
+    const crossesLine = (r) => paths.some((pts) => pts.some((p, k) => k > 0 && segHitsBox(pts[k - 1], p, r)));
+    const overlapsLabel = (x, y, w, done) => done.some((q) => Math.abs(q.y - y) < 15 && x < q.x + q.w && q.x < x + w);
+    const nudges = [];
+    for (let dx = -36; dx <= 36; dx += 3) for (let dy = -45; dy <= 6; dy += 3) nudges.push([dx, dy]);
+    nudges.sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
     const done = [];
     for (const e of inner.sort((a, b) => b.y - a.y)) {
       if (e.x + e.w > width - 8) e.x = width - 8 - e.w;
-      while (done.some((q) => Math.abs(q.y - e.y) < 15 && e.x < q.x + q.w && q.x < e.x + e.w)) e.y -= 15;
+      const fit = nudges.find(([dx, dy]) => {
+        const x = e.x + dx;
+        const y = e.y + dy;
+        return x >= M.left + 2 && x + e.w <= width - 8 && y - 12 >= M.top && !overlapsLabel(x, y, e.w, done) && !crossesLine(textBox(e, x, y));
+      });
+      if (fit) { e.x += fit[0]; e.y += fit[1]; }
+      else while (overlapsLabel(e.x, e.y, e.w, done)) e.y -= 15;
       done.push(e);
-      parts.push(`<text class="lbl" x="${e.x}" y="${e.y}">${esc(e.text)}</text>`);
+      const ax = e.anchor === 'end' ? e.x + e.w : e.anchor === 'middle' ? e.x + e.w / 2 : e.x;
+      parts.push(`<text class="lbl" x="${ax}" y="${e.y}"${e.anchor ? ` text-anchor="${e.anchor}"` : ''}>${esc(e.text)}</text>`);
     }
   }
   // Chú giải (≥ 2 chuỗi): vạch màu + tên, chữ màu chữ
@@ -202,15 +253,26 @@ const charts = (runs) => {
   if (backlog.length) {
     out['s1-backlog.svg'] = lineChart({
       title: 'Số khung hình đang chờ trong queue mod-frame (S1)',
-      subtitle: `${fmt(runs[`S1-w${backlog[0]}`].summary.config.videos)} video × ${runs[`S1-w${backlog[0]}`].summary.config.frames} khung mỗi lượt; hết hàng chờ = xử lý xong`,
+      subtitle: `${fmt(runs[`S1-w${backlog[0]}`].summary.config.videos)} video × ${runs[`S1-w${backlog[0]}`].summary.config.frames} khung mỗi lượt; số giây trên nhãn = lúc hàng chờ cạn, xử lý xong`,
       xTitle: 'Thời gian từ lúc bắt đầu gửi (giây)',
       yTitle: 'Khung đang chờ',
-      series: backlog.map((w) => {
-        const rows = every(runs[`S1-w${w}`].samples, 2);
-        const lastBusy = rows.findLastIndex((r) => r.q_frame_wait > 0 || r.q_frame_active > 0);
-        const pts = rows.slice(0, Math.min(rows.length, lastBusy + 2)).map((r) => [r.t, r.q_frame_wait]);
-        return { name: `${w} worker`, points: pts, labelAt: 'max', label: `${w} worker, xong ở ${fmt(pts.at(-1)?.[0])} s` };
-      }),
+      rightMargin: 24,
+      // Các đường ứ đầy cùng một mức nên nhãn ở đỉnh sẽ chồng nhau: đặt nhãn cạnh đoạn đi xuống (còn 20% mức cao nhất);
+      // đường không ứ tới mức đó (worker đủ nhiều) thì đặt nhãn phía trên đỉnh của nó.
+      series: (() => {
+        const lines = backlog.map((w) => {
+          const rows = every(runs[`S1-w${w}`].samples, 2);
+          const lastBusy = rows.findLastIndex((r) => r.q_frame_wait > 0 || r.q_frame_active > 0);
+          return { w, pts: rows.slice(0, Math.min(rows.length, lastBusy + 2)).map((r) => [r.t, r.q_frame_wait]) };
+        });
+        const ref = 0.2 * Math.max(1, ...lines.flatMap((l) => l.pts.map((p) => p[1])));
+        return lines.map(({ w, pts }) => ({
+          name: `${w} worker`,
+          points: pts,
+          labelAt: Math.max(0, ...pts.map((p) => p[1])) > ref ? { below: ref } : 'max',
+          label: `${w} worker: ${fmt(pts.at(-1)?.[0])} s`,
+        }));
+      })(),
     });
   }
   const textRuns = [['S3-idle', 'Hệ thống rảnh (S3)'], ['S1-w8', 'Đang kiểm video, 8 worker-frame (S1)']].filter(([k]) => runs[k]?.summary.producer.series?.text?.length);
