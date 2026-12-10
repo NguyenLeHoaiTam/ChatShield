@@ -26,8 +26,15 @@ const { DEFAULT_JOB_OPTIONS } = require('../../services/queueService');
 
 const frameKeyPrefix = (messageId, attempt) => `frames/${messageId}/${attempt}/`;
 
-const prepare = async (ctx, msg, { attempt, dir, started }) => {
+// timings: thời gian từng bước (ms), trả trong returnvalue của job để đo (load test, dashboard của BullMQ)
+const prepare = async (ctx, msg, { attempt, dir, started, timings }) => {
   const { cfg } = ctx;
+  let mark = Date.now();
+  const lap = (name) => {
+    const now = Date.now();
+    timings[name] = now - mark; // eslint-disable-line no-param-reassign
+    mark = now;
+  };
   const lim = cfg.limits;
   const thresholdsVersion = cfg.versions.thresholds;
   const input = path.join(dir, 'input');
@@ -50,6 +57,7 @@ const prepare = async (ctx, msg, { attempt, dir, started }) => {
 
   const hit = await hashCache.lookup(dl.sha256, thresholdsVersion);
   if (hit) return { ...hashOutcome(hit, base), media };
+  lap('download');
 
   const synthetic = env.LOADTEST_SYNTHETIC_FRAMES;
   let info;
@@ -83,6 +91,7 @@ const prepare = async (ctx, msg, { attempt, dir, started }) => {
     return { ...invalidMedia('CORRUPT', 'Video bị hỏng, không giải mã được', base), media };
   }
   if (!frames.length) return { ...invalidMedia('CORRUPT', 'Video không có khung hình nào', base), media };
+  lap('extract');
 
   // Bỏ khung gần trùng khung ĐƯỢC GIỮ gần nhất: video tĩnh 60 giây có thể chỉ còn vài khung
   const kept = [];
@@ -93,6 +102,7 @@ const prepare = async (ctx, msg, { attempt, dir, started }) => {
     kept.push(f);
     prev = h;
   }
+  lap('dedupe');
 
   // Thumbnail = khung đầu. Chỉ cấp link theo quy tắc xem media (sau khi duyệt, hoặc cho người gửi)
   media.thumbnailKey = `thumbs/${msg._id}.jpg`;
@@ -106,6 +116,7 @@ const prepare = async (ctx, msg, { attempt, dir, started }) => {
       })
     );
   }
+  lap('upload');
 
   // Ghi thông tin media NGAY: khung chặn sớm cần sha256 để nạp MediaHash
   const set = Object.fromEntries(Object.entries(media).map(([k, v]) => [`media.${k}`, v]));
@@ -138,6 +149,7 @@ const prepare = async (ctx, msg, { attempt, dir, started }) => {
       opts: { ...childOpts, jobId: `frame-${id}-${attempt}-${f.index}` },
     })),
   });
+  lap('flow');
   return null; // chưa có kết cục: video-decide sẽ quyết định
 };
 
@@ -156,9 +168,10 @@ module.exports = async (ctx, job, token) => {
 
   const started = Date.now();
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'sm-video-'));
+  const timings = {};
   try {
-    const outcome = await prepare(ctx, msg, { attempt, dir, started });
-    if (!outcome) return { status: 'scanning' };
+    const outcome = await prepare(ctx, msg, { attempt, dir, started, timings });
+    if (!outcome) return { status: 'scanning', timings };
     if (outcome.skipped) return { skipped: true };
     await applyOutcome(ctx, messageId, attempt, outcome);
     return { status: outcome.status };
