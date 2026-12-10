@@ -1,0 +1,60 @@
+# Load test (DESIGN 18, docs/LOADTEST.md). Ghép với docker-compose.yml, chạy thành project RIÊNG:
+#
+#   docker compose -p chatshield-lt -f docker-compose.yml -f infra/loadtest/docker-compose.loadtest.yml up -d
+#
+# (backend/scripts/loadtest/run.js tự gọi lệnh này). Project riêng = volume, network, container riêng nên
+# không đụng dữ liệu của stack dev; cổng ra máy host cũng khác (bảng dưới) nên chạy song song được.
+#
+#   nginx 18080 · mongo 27018 · redis 6380 · storage 19000
+#
+# Provider LUÔN là mock, bất kể .env chọn gì: không load test bằng API thật (DESIGN 9.6).
+# Biến LT_* do runner đặt cho từng kịch bản.
+
+x-lt-env: &lt-env
+  MOD_TEXT_PRIMARY: mock
+  MOD_TEXT_FALLBACK: mock
+  MOD_IMAGE_PRIMARY: mock
+  MOD_IMAGE_FALLBACK: mock
+  MOCK_LATENCY_MS: ${LT_MOCK_LATENCY_MS:-300}
+  MOCK_JITTER_MS: "100"
+  MOCK_FAIL_RATE: "0"
+  MOCK_PRIMARY_DOWN: "0"
+  # Trình duyệt (ở đây là producer chạy trên máy host) upload thẳng lên storage qua cổng 19000
+  S3_PUBLIC_ENDPOINT: http://localhost:19000
+  LOG_LEVEL: warn
+  # Không bắn web push: load test đo pipeline kiểm duyệt, không đo push service
+  VAPID_PUBLIC_KEY: ""
+  VAPID_PRIVATE_KEY: ""
+  # Giới hạn TPS giả lập quota Rekognition (S2). 0 = không giới hạn
+  FRAME_TPS: ${LT_FRAME_TPS:-0}
+  IMAGE_TPS: "0"
+  # Chu kỳ recheck / postcheck ngắn hơn mặc định (60 s) để S9 không phải chờ lâu
+  RECHECK_EVERY_MS: ${LT_RECHECK_EVERY_MS:-20000}
+
+services:
+  mongo:
+    ports: !override ["127.0.0.1:27018:27017"]
+  redis:
+    ports: !override ["127.0.0.1:6380:6379"]
+  storage:
+    ports: !override ["127.0.0.1:19000:9000"]
+  nginx:
+    ports: !override ["127.0.0.1:18080:80"]
+
+  storage-init:
+    environment: *lt-env
+  api:
+    environment: *lt-env
+  worker-text:
+    environment: *lt-env
+  worker-image:
+    environment: *lt-env
+  worker-frame:
+    environment: *lt-env
+  worker-video:
+    environment:
+      <<: *lt-env
+      # Khung tổng hợp (bỏ ffmpeg, chỉ chạy được với mock). S1b đặt 0 để đo ffmpeg thật
+      LOADTEST_SYNTHETIC_FRAMES: ${LT_SYNTHETIC_FRAMES:-10}
+      # Bỏ ffmpeg thì bước prepare gần như chỉ còn I/O, nên cho chạy song song nhiều hơn (mặc định 2 vì ffmpeg)
+      CONCURRENCY_VIDEO: ${LT_CONCURRENCY_VIDEO:-8}

@@ -19,7 +19,9 @@
     "storage:check": "node scripts/storage-compat.js",
     "seed:admin": "node scripts/seed-admin.js",
     "seed:rules": "node scripts/seed-rules.js",
-    "eval": "node scripts/eval.js"
+    "eval": "node scripts/eval.js",
+    "loadtest": "node scripts/loadtest/run.js",
+    "loadtest:report": "node scripts/loadtest/report.js"
   },
   "dependencies": {
     "@aws-sdk/client-rekognition": "^3.1187.0",
