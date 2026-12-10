@@ -1,0 +1,21 @@
+{
+  "_note": "Teencode (DESIGN 9.2.1 bước 6). 'tokens': cả token viết tắt → dạng đầy đủ (chỉ 1 âm tiết, để không đổi số token). 'rules': thay phụ âm, sinh THÊM biến thể chứ không thay thế token gốc. Chỉ ghi những biến thể ảnh hưởng tới việc khớp.",
+  "tokens": {
+    "ko": ["không"], "k": ["không"], "kh": ["không"], "khg": ["không"], "kg": ["không"], "hk": ["không"],
+    "hok": ["không"], "hông": ["không"], "khum": ["không"], "hem": ["không"], "khong": ["không"],
+    "dc": ["được"], "đc": ["được"], "dk": ["được"], "đk": ["được"],
+    "j": ["gì"], "z": ["vậy"], "v": ["vậy"],
+    "m": ["mày"], "t": ["tao"], "mi": ["mày"], "tau": ["tao"],
+    "mik": ["mình"], "mk": ["mình"],
+    "bik": ["biết"], "bít": ["biết"], "ng": ["người"], "ns": ["nói"],
+    "e": ["em"], "a": ["anh"], "ck": ["chồng"], "vk": ["vợ"],
+    "r": ["rồi"], "ms": ["mới"], "cx": ["cũng"], "cg": ["cũng"], "trc": ["trước"],
+    "đag": ["đang"], "dag": ["đang"], "h": ["giờ"], "ik": ["đi"]
+  },
+  "rules": [
+    { "_note": "j đầu âm → gi: jết → giết", "match": "^j(?=.)", "replace": ["gi"] },
+    { "_note": "f → ph: fá → phá", "match": "f", "replace": ["ph"], "global": true },
+    { "_note": "w + nguyên âm → qu: wá → quá", "match": "^w(?=[aăâeêioôơuưy])", "replace": ["qu"] },
+    { "_note": "z đầu âm → d hoặc gi: zết → dết / giết", "match": "^z(?=.)", "replace": ["d", "gi"] }
+  ]
+}

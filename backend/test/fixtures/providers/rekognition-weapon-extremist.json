@@ -1,0 +1,33 @@
+{
+  "note": "Người cầm súng cạnh cờ cực đoan: weapons (chỉ review) + Extremist (terrorism) + luật tổ hợp",
+  "response": {
+    "ModerationLabels": [
+      {
+        "Confidence": 88,
+        "Name": "Violence",
+        "ParentName": "",
+        "TaxonomyLevel": 1
+      },
+      {
+        "Confidence": 88,
+        "Name": "Weapons",
+        "ParentName": "Violence",
+        "TaxonomyLevel": 2
+      },
+      {
+        "Confidence": 71.5,
+        "Name": "Hate Symbols",
+        "ParentName": "",
+        "TaxonomyLevel": 1
+      },
+      {
+        "Confidence": 71.5,
+        "Name": "Extremist",
+        "ParentName": "Hate Symbols",
+        "TaxonomyLevel": 2
+      }
+    ],
+    "ModerationModelVersion": "7.0",
+    "ContentTypes": []
+  }
+}

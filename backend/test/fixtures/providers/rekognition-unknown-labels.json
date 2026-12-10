@@ -1,0 +1,33 @@
+{
+  "note": "Nhãn mới: \"Animal Violence\" (cha Graphic Violence có trong bảng) và \"Deepfake Content\" (L1 lạ)",
+  "response": {
+    "ModerationLabels": [
+      {
+        "Confidence": 70,
+        "Name": "Violence",
+        "ParentName": "",
+        "TaxonomyLevel": 1
+      },
+      {
+        "Confidence": 70,
+        "Name": "Graphic Violence",
+        "ParentName": "Violence",
+        "TaxonomyLevel": 2
+      },
+      {
+        "Confidence": 70,
+        "Name": "Animal Violence",
+        "ParentName": "Graphic Violence",
+        "TaxonomyLevel": 3
+      },
+      {
+        "Confidence": 66,
+        "Name": "Deepfake Content",
+        "ParentName": "",
+        "TaxonomyLevel": 1
+      }
+    ],
+    "ModerationModelVersion": "7.1",
+    "ContentTypes": []
+  }
+}

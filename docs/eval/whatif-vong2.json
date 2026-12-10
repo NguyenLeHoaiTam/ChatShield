@@ -1,0 +1,27 @@
+{
+  "_note": "Biến thể ngưỡng thử ở vòng 2 (có OpenAI). Chạy: npm run eval -- --load-calls <file nhãn đã lưu> --whatif ../docs/eval/whatif-vong2.json",
+  "variants": {
+    "A: sexual low 0.15, high 0.5": { "text.openai.sexual": { "low": 0.15, "high": 0.5 } },
+    "B: tự hại: chỉ instructions tự chặn, intent → review; low 0.2": {
+      "text.openai.self_harm": { "low": 0.2, "high": 0.7 },
+      "labelOverrides.openai:self-harm": { "low": 0.2, "high": null },
+      "labelOverrides.openai:self-harm/intent": { "low": 0.2, "high": null }
+    },
+    "C: hate low 0.3": { "text.openai.hate": { "low": 0.3, "high": 0.85 } },
+    "D: drugs low 0.3, weapons low 0.25": {
+      "text.openai.drugs": { "low": 0.3, "high": null },
+      "text.openai.weapons": { "low": 0.25, "high": null }
+    },
+    "E: violence high 0.75": { "text.openai.violence": { "low": 0.5, "high": 0.75 } },
+    "F = A + B + C + D": {
+      "text.openai.sexual": { "low": 0.15, "high": 0.5 },
+      "text.openai.self_harm": { "low": 0.2, "high": 0.7 },
+      "labelOverrides.openai:self-harm": { "low": 0.2, "high": null },
+      "labelOverrides.openai:self-harm/intent": { "low": 0.2, "high": null },
+      "text.openai.hate": { "low": 0.3, "high": 0.85 },
+      "text.openai.drugs": { "low": 0.3, "high": null },
+      "text.openai.weapons": { "low": 0.25, "high": null }
+    },
+    "G: Qwen3Guard self_harm chỉ review": { "text.qwen3guard.self_harm": { "low": 1, "high": null } }
+  }
+}

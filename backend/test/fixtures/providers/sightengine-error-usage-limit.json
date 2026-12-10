@@ -1,0 +1,16 @@
+{
+  "status": 400,
+  "body": {
+    "status": "failure",
+    "request": {
+      "id": "req_fixture",
+      "timestamp": 1765276800.1,
+      "operations": 0
+    },
+    "error": {
+      "type": "usage_limit",
+      "code": 32,
+      "message": "Daily usage limit reached"
+    }
+  }
+}

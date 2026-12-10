@@ -1,0 +1,33 @@
+{
+  "version": "2026.12.09-1",
+  "_note": "Luật tổ hợp (DESIGN 11.6). min so trên confidence (0–1) để một luật dùng được cho mọi provider. kind bỏ trống = áp cho mọi loại; 'video' = áp trên toàn bộ nhãn của các khung.",
+  "rules": [
+    {
+      "id": "weapon_plus_extremist_symbol",
+      "category": "terrorism",
+      "all": [{ "category": "weapons", "min": 0.7 }, { "category": "hate", "min": 0.5 }],
+      "decision": "review"
+    },
+    {
+      "id": "weapon_plus_explosion",
+      "category": "terrorism",
+      "all": [{ "category": "weapons", "min": 0.7 }, { "rawLabel": "Explosions and Blasts", "min": 0.8 }],
+      "decision": "review"
+    },
+    {
+      "id": "text_violence_plus_terror_term",
+      "category": "terrorism",
+      "kind": "text",
+      "all": [{ "watch": "terrorism" }, { "category": "violence", "min": 0.5 }],
+      "decision": "review",
+      "blockIf": { "category": "violence", "min": 0.85 }
+    },
+    {
+      "id": "text_illicit_violent_plus_terror_term",
+      "category": "terrorism",
+      "kind": "text",
+      "all": [{ "watch": "terrorism" }, { "rawLabel": "illicit/violent", "min": 0.5 }],
+      "decision": "review"
+    }
+  ]
+}

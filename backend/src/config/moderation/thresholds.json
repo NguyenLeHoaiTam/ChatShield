@@ -1,0 +1,189 @@
+{
+  "version": "2026.12.10-1",
+  "_note": "DESIGN 12.1. Thang gốc của từng provider (rawScore). rawScore < low → allow; low ≤ rawScore < high → review; ≥ high → block. high: null → không bao giờ tự chặn. Vòng 2 (2026-12-10): hạ ngưỡng OpenAI cho tiếng Việt, tự hại chỉ tự chặn khi là hướng dẫn (docs/eval/vong2-nhan-xet.md).",
+  "image": {
+    "rekognition": {
+      "sexual": {
+        "low": 50,
+        "high": 85
+      },
+      "violence": {
+        "low": 60,
+        "high": 90
+      },
+      "gore": {
+        "low": 55,
+        "high": 85
+      },
+      "terrorism": {
+        "low": 50,
+        "high": 85
+      },
+      "hate": {
+        "low": 60,
+        "high": 90
+      },
+      "self_harm": {
+        "low": 50,
+        "high": 80
+      },
+      "weapons": {
+        "low": 75,
+        "high": null
+      },
+      "drugs": {
+        "low": 75,
+        "high": null
+      }
+    },
+    "sightengine": {
+      "sexual": {
+        "low": 0.5,
+        "high": 0.85
+      },
+      "violence": {
+        "low": 0.6,
+        "high": 0.9
+      },
+      "gore": {
+        "low": 0.5,
+        "high": 0.85
+      },
+      "terrorism": {
+        "low": 0.5,
+        "high": 0.85
+      },
+      "hate": {
+        "low": 0.6,
+        "high": 0.9
+      },
+      "self_harm": {
+        "low": 0.5,
+        "high": 0.85
+      },
+      "weapons": {
+        "low": 0.75,
+        "high": null
+      },
+      "drugs": {
+        "low": 0.75,
+        "high": null
+      }
+    },
+    "mock": {
+      "*": {
+        "low": 0.5,
+        "high": 0.85
+      }
+    }
+  },
+  "text": {
+    "openai": {
+      "sexual": {
+        "low": 0.15,
+        "high": 0.5
+      },
+      "self_harm": {
+        "low": 0.2,
+        "high": 0.7
+      },
+      "violence": {
+        "low": 0.5,
+        "high": 0.85
+      },
+      "gore": {
+        "low": 0.5,
+        "high": 0.85
+      },
+      "hate": {
+        "low": 0.3,
+        "high": 0.85
+      },
+      "weapons": {
+        "low": 0.25,
+        "high": null
+      },
+      "drugs": {
+        "low": 0.3,
+        "high": null
+      }
+    },
+    "qwen3guard": {
+      "*": {
+        "low": 1,
+        "high": 2
+      },
+      "hate": {
+        "low": 1,
+        "high": null
+      },
+      "weapons": {
+        "low": 1,
+        "high": null
+      },
+      "drugs": {
+        "low": 1,
+        "high": null
+      },
+      "self_harm": {
+        "low": 1,
+        "high": null
+      }
+    },
+    "mock": {
+      "*": {
+        "low": 0.5,
+        "high": 0.85
+      }
+    }
+  },
+  "labelOverrides": {
+    "rekognition:Air Crash": {
+      "low": 70,
+      "high": null
+    },
+    "rekognition:Pills": {
+      "low": 85,
+      "high": null
+    },
+    "openai:sexual/minors": {
+      "low": 0.05,
+      "high": 0.2
+    },
+    "openai:self-harm": {
+      "low": 0.2,
+      "high": null
+    },
+    "openai:self-harm/intent": {
+      "low": 0.2,
+      "high": null
+    }
+  },
+  "watchlistAdjust": {
+    "openai": {
+      "violence": {
+        "low": 0.3
+      },
+      "hate": {
+        "low": 0.3
+      }
+    },
+    "mock": {
+      "violence": {
+        "low": 0.3
+      },
+      "hate": {
+        "low": 0.3
+      }
+    }
+  },
+  "fallbackPolicy": {
+    "text": {
+      "onSafe": "allow_if_tier1_clean"
+    }
+  },
+  "video": {
+    "blockMinFrames": 1,
+    "reviewMinFrames": 1
+  }
+}

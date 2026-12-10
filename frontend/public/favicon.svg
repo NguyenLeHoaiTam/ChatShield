@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 401 401">
+  <title>ChatShield</title>
+  <defs>
+    <linearGradient id="cs-g" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#30c2f6"/>
+      <stop offset="1" stop-color="#0468ab"/>
+    </linearGradient>
+    <!-- Khe trống giữa khung chat và tấm khiên -->
+    <mask id="cs-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="401" height="401">
+      <rect width="401" height="401" fill="#fff"/>
+      <path d="M326 172 396 195V250C396 298 362 332 326 348 290 332 256 298 256 250V195Z" fill="#000" stroke="#000" stroke-width="40" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke="url(#cs-g)" stroke-linecap="round" stroke-linejoin="round">
+    <path mask="url(#cs-gap)" stroke-width="30" d="M63 59H293A47 47 0 0 1 340 106V241A47 47 0 0 1 293 288H128L61 342V288A47 47 0 0 1 16 241V106A47 47 0 0 1 63 59Z"/>
+    <path stroke-width="19" d="M90.5 127.5H266.5M90.5 164.5H222.5M90.5 202.5H125.5M159.5 202.5H195.5"/>
+  </g>
+  <path d="M326 172 396 195V250C396 298 362 332 326 348 290 332 256 298 256 250V195Z" fill="url(#cs-g)" stroke="url(#cs-g)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M291 244 317 271 359 229" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

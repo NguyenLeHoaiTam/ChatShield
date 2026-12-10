@@ -1,0 +1,28 @@
+# Bí mật: chỉ commit .env.example
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+coverage/
+*.log
+
+# Dataset: ảnh / video nhạy cảm KHÔNG commit, chỉ commit manifest (DESIGN 17.2)
+dataset/images/*
+!dataset/images/manifest.csv
+dataset/videos/
+
+# Model Qwen3Guard (GGUF, vài trăm MB)
+infra/guard/models/
+
+# Kết quả load test thô
+backend/scripts/loadtest/out/
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Ảnh chụp của kịch bản e2e
+frontend/e2e/shots/

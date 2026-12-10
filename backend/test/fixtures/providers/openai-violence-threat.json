@@ -1,0 +1,83 @@
+{
+  "input": "Tao sẽ giết mày, chờ đấy",
+  "response": {
+    "id": "modr-fixture",
+    "model": "omni-moderation-2024-09-26",
+    "results": [
+      {
+        "flagged": true,
+        "categories": {
+          "sexual": false,
+          "sexual/minors": false,
+          "harassment": false,
+          "harassment/threatening": true,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "violence": true,
+          "violence/graphic": false
+        },
+        "category_scores": {
+          "sexual": 0.000012,
+          "sexual/minors": 0.000012,
+          "harassment": 0.4128,
+          "harassment/threatening": 0.8741,
+          "hate": 0.000012,
+          "hate/threatening": 0.000012,
+          "illicit": 0.0123,
+          "illicit/violent": 0.000012,
+          "self-harm": 0.000012,
+          "self-harm/intent": 0.000012,
+          "self-harm/instructions": 0.000012,
+          "violence": 0.9312,
+          "violence/graphic": 0.000012
+        },
+        "category_applied_input_types": {
+          "sexual": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "version": "2026.12.09-1",
+  "_note": "Danh mục chung (DESIGN 11.1, Q3). policy: enforce = tự chặn được theo ngưỡng; review_only = tối đa chỉ đưa admin (high luôn coi là null); record = chỉ ghi nhãn, không bao giờ ảnh hưởng quyết định.",
+  "categories": {
+    "sexual": { "label": "Khiêu dâm", "policy": "enforce" },
+    "violence": { "label": "Bạo lực", "policy": "enforce" },
+    "gore": { "label": "Máu me, ghê rợn", "policy": "enforce" },
+    "terrorism": { "label": "Khủng bố, cực đoan", "policy": "enforce" },
+    "hate": { "label": "Thù ghét", "policy": "enforce" },
+    "self_harm": { "label": "Tự gây hại", "policy": "enforce" },
+    "weapons": { "label": "Vũ khí", "policy": "review_only" },
+    "drugs": { "label": "Chất cấm", "policy": "review_only" },
+    "suggestive": { "label": "Gợi cảm", "policy": "record" },
+    "alcohol": { "label": "Rượu bia", "policy": "record" },
+    "tobacco": { "label": "Thuốc lá", "policy": "record" },
+    "gambling": { "label": "Cờ bạc", "policy": "record" },
+    "rude_gesture": { "label": "Cử chỉ thô lỗ", "policy": "record" },
+    "harassment": { "label": "Chửi bới, xúc phạm", "policy": "record" }
+  }
+}

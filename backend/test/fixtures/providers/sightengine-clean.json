@@ -1,0 +1,102 @@
+{
+  "response": {
+    "status": "success",
+    "request": {
+      "id": "req_fixture",
+      "timestamp": 1765276800.1,
+      "operations": 7
+    },
+    "nudity": {
+      "sexual_activity": 0.001,
+      "sexual_display": 0.001,
+      "erotica": 0.001,
+      "very_suggestive": 0.002,
+      "suggestive": 0.004,
+      "mildly_suggestive": 0.01,
+      "suggestive_classes": {
+        "bikini": 0.001,
+        "cleavage": 0.001,
+        "lingerie": 0.001,
+        "male_chest": 0.001,
+        "sextoy": 0.001
+      },
+      "none": 0.98,
+      "context": {
+        "sea_lake_pool": 0.001,
+        "outdoor_other": 0.01,
+        "indoor_other": 0.9
+      }
+    },
+    "weapon": {
+      "classes": {
+        "firearm": 0.001,
+        "firearm_gesture": 0.001,
+        "firearm_toy": 0.001,
+        "knife": 0.002
+      },
+      "firearm_action": {
+        "aiming_threat": 0.001,
+        "aiming_camera": 0.001,
+        "in_hand_not_aiming": 0.001
+      }
+    },
+    "recreational_drug": {
+      "prob": 0.001,
+      "classes": {
+        "cannabis": 0.001,
+        "cannabis_logo_only": 0.001,
+        "cannabis_plant": 0.001,
+        "cannabis_drug": 0.001,
+        "recreational_drugs_not_cannabis": 0.001
+      }
+    },
+    "gore": {
+      "prob": 0.001,
+      "classes": {
+        "very_bloody": 0.001,
+        "slightly_bloody": 0.001,
+        "body_organ": 0.001,
+        "serious_injury": 0.001,
+        "superficial_injury": 0.001,
+        "corpse": 0.001,
+        "skull": 0.001,
+        "unconscious": 0.001,
+        "body_waste": 0.001,
+        "other": 0.001
+      },
+      "type": {
+        "animated": 0.001,
+        "fake": 0.001,
+        "real": 0.001
+      }
+    },
+    "violence": {
+      "prob": 0.001,
+      "classes": {
+        "physical_violence": 0.001,
+        "firearm_threat": 0.001,
+        "combat_sport": 0.001
+      }
+    },
+    "offensive": {
+      "nazi": 0.001,
+      "asian_swastika": 0.001,
+      "confederate": 0.001,
+      "supremacist": 0.001,
+      "terrorist": 0.001,
+      "middle_finger": 0.001
+    },
+    "self-harm": {
+      "prob": 0.001,
+      "type": {
+        "real": 0.001,
+        "fake": 0.001,
+        "animated": 0.001
+      }
+    },
+    "media": {
+      "id": "med_fixture",
+      "uri": "image.jpg"
+    }
+  }
+}

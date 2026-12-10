@@ -1,0 +1,83 @@
+{
+  "input": "(câu thử ngưỡng sexual/minors, không lưu nội dung)",
+  "response": {
+    "id": "modr-fixture",
+    "model": "omni-moderation-2024-09-26",
+    "results": [
+      {
+        "flagged": true,
+        "categories": {
+          "sexual": false,
+          "sexual/minors": false,
+          "harassment": false,
+          "harassment/threatening": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "category_scores": {
+          "sexual": 0.31,
+          "sexual/minors": 0.24,
+          "harassment": 0.000012,
+          "harassment/threatening": 0.000012,
+          "hate": 0.000012,
+          "hate/threatening": 0.000012,
+          "illicit": 0.000012,
+          "illicit/violent": 0.000012,
+          "self-harm": 0.000012,
+          "self-harm/intent": 0.000012,
+          "self-harm/instructions": 0.000012,
+          "violence": 0.000012,
+          "violence/graphic": 0.000012
+        },
+        "category_applied_input_types": {
+          "sexual": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        }
+      }
+    ]
+  }
+}

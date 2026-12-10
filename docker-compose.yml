@@ -1,0 +1,185 @@
+# ChatShield: hạ tầng + API + worker + frontend (DESIGN 14.4). Giao diện: http://localhost:8080
+#
+#   Chỉ hạ tầng (dev chạy API / worker bằng npm trên Windows):
+#     docker compose up -d mongo redis storage storage-init
+#   Toàn bộ hệ thống:
+#     docker compose up -d --build
+#   Kèm dự phòng text Qwen3Guard (lần đầu tự tải + chuyển model, ~2 GB tải về, vài phút):
+#     docker compose --profile guard up -d --build
+#   Scale ngang:
+#     docker compose up -d --scale api=3 --scale worker-text=2 --scale worker-frame=4
+#
+# Port chỉ mở trên 127.0.0.1: máy khác trong mạng LAN không kết nối được.
+
+# Tên project cố định: volume, network, container không phụ thuộc tên thư mục
+name: chatshield
+
+x-backend: &backend
+  build: ./backend
+  image: chatshield-backend
+  restart: unless-stopped
+  env_file: .env
+  environment: &backend-env
+    MONGO_URI: mongodb://${MONGO_APP_USER}:${MONGO_APP_PASSWORD}@mongo:27017/chatshield
+    REDIS_URL: redis://redis:6379
+    REDIS_QUEUE_URL: ""
+    S3_ENDPOINT: http://storage:9000
+    S3_PUBLIC_ENDPOINT: http://localhost:9000
+    GUARD_URL: http://guard:8080
+    LOG_PRETTY: "0"
+  depends_on:
+    mongo:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    ports: ["127.0.0.1:27017:27017"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_APP_USER: ${MONGO_APP_USER}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+      - ./infra/mongo/init-app-user.js:/docker-entrypoint-initdb.d/init-app-user.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes:
+      - redis-data:/data
+      - ./infra/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # S3 giả lập. Chọn RustFS ở GĐ0: qua đủ 10/10 bước của scripts/storage-compat.js
+  # (SeaweedFS 4.56 và MinIO bản Chainguard cũng qua, giữ làm phương án thay thế).
+  storage:
+    image: rustfs/rustfs:1.0.7
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9000:9000"   # S3 API (trình duyệt upload / tải qua link presigned)
+      - "127.0.0.1:9001:9001"   # console quản trị
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY_ID}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_ACCESS_KEY}
+    volumes:
+      - storage-data:/data
+
+  # Tạo bucket private + CORS rồi thoát. Chạy lại bao nhiêu lần cũng được.
+  storage-init:
+    <<: *backend
+    restart: "no"
+    command: ["node", "scripts/storage-init.js"]
+    depends_on:
+      storage:
+        condition: service_started
+
+  api:
+    <<: *backend
+    command: ["node", "src/api/server.js"]
+    environment:
+      <<: *backend-env
+      PORT: "3000"
+      REFRESH_COOKIE_PATH: /api/auth
+    expose: ["3000"]
+
+  # Worker theo vai trò (bảng 14.4): cùng một image, khác WORKER_QUEUES. Scale từng loại độc lập.
+  # worker-text gánh thêm queue notify (web push, GĐ5): job nhẹ, chỉ gọi HTTP tới push service.
+  worker-text:
+    <<: *backend
+    command: ["node", "src/worker/index.js"]
+    environment:
+      <<: *backend-env
+      WORKER_QUEUES: mod-text,notify
+
+  worker-image:
+    <<: *backend
+    command: ["node", "src/worker/index.js"]
+    environment:
+      <<: *backend-env
+      WORKER_QUEUES: mod-image
+
+  # Tải video, ffprobe, cắt khung bằng ffmpeg rồi tạo flow; tổng hợp kết quả; job lặp (sweeper, dọn file).
+  worker-video:
+    <<: *backend
+    command: ["node", "src/worker/index.js"]
+    environment:
+      <<: *backend-env
+      WORKER_QUEUES: mod-video,mod-video-decide,maintenance
+
+  # Kiểm từng khung hình. Đây là chỗ cần scale nhiều nhất: --scale worker-frame=8
+  worker-frame:
+    <<: *backend
+    command: ["node", "src/worker/index.js"]
+    environment:
+      <<: *backend-env
+      WORKER_QUEUES: mod-frame
+
+  # Dự phòng text: Qwen3Guard-Gen-0.6B trên llama.cpp server, chạy CPU (DESIGN 9.4.5). Profile riêng:
+  # dev với Mock không phải bật. Port chỉ mở trên 127.0.0.1 cho worker chạy bằng npm trên máy.
+  guard-convert:
+    build: ./infra/guard
+    image: chatshield-guard-convert
+    profiles: ["guard"]
+    restart: "no"
+    volumes:
+      - guard-models:/models
+
+  guard:
+    # Ghim digest (kéo về ngày 09/12/2026, cùng đợt với llama.cpp v1.1.1 dùng để chuyển model)
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:e8da32ac2b1806db0afa27c50874d474cd8576437e452da17173991540b4dd41
+    profiles: ["guard"]
+    restart: unless-stopped
+    ports: ["127.0.0.1:8081:8080"]
+    # --jinja: dùng chat template nằm trong file GGUF (template của Qwen3Guard tự bọc tin vào lời dặn kiểm duyệt)
+    # -c / --parallel: context chia đều cho các slot; mỗi slot cần ~4096 token cho tin dài nhất
+    command:
+      - -m
+      - /models/Qwen3Guard-Gen-0.6B-Q8_0.gguf
+      - --alias
+      - Qwen3Guard-Gen-0.6B@Q8_0
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - --jinja
+      - -c
+      - ${GUARD_CTX:-8192}
+      - --parallel
+      - ${GUARD_PARALLEL:-2}
+    volumes:
+      - guard-models:/models:ro
+    depends_on:
+      guard-convert:
+        condition: service_completed_successfully
+
+  # Reverse proxy + frontend (SPA build trong frontend/Dockerfile). Mở http://localhost:8080
+  nginx:
+    build: ./frontend
+    image: chatshield-web
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:80"]
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [api]
+
+volumes:
+  guard-models:
+  mongo-data:
+  redis-data:
+  storage-data:

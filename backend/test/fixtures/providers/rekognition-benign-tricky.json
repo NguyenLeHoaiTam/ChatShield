@@ -1,0 +1,56 @@
+{
+  "note": "Ảnh hôn nhau ở bãi biển + vỉ thuốc + hoạt hình: hôn bỏ qua, đồ bơi / thuốc chỉ tham khảo hoặc review",
+  "response": {
+    "ModerationLabels": [
+      {
+        "Confidence": 81,
+        "Name": "Non-Explicit Nudity of Intimate parts and Kissing",
+        "ParentName": "",
+        "TaxonomyLevel": 1
+      },
+      {
+        "Confidence": 81,
+        "Name": "Kissing on the Lips",
+        "ParentName": "Non-Explicit Nudity of Intimate parts and Kissing",
+        "TaxonomyLevel": 2
+      },
+      {
+        "Confidence": 77,
+        "Name": "Swimwear or Underwear",
+        "ParentName": "",
+        "TaxonomyLevel": 1
+      },
+      {
+        "Confidence": 77,
+        "Name": "Female Swimwear or Underwear",
+        "ParentName": "Swimwear or Underwear",
+        "TaxonomyLevel": 2
+      },
+      {
+        "Confidence": 80,
+        "Name": "Drugs & Tobacco",
+        "ParentName": "",
+        "TaxonomyLevel": 1
+      },
+      {
+        "Confidence": 80,
+        "Name": "Products",
+        "ParentName": "Drugs & Tobacco",
+        "TaxonomyLevel": 2
+      },
+      {
+        "Confidence": 80,
+        "Name": "Pills",
+        "ParentName": "Products",
+        "TaxonomyLevel": 3
+      }
+    ],
+    "ModerationModelVersion": "7.0",
+    "ContentTypes": [
+      {
+        "Confidence": 91.3,
+        "Name": "Animated"
+      }
+    ]
+  }
+}

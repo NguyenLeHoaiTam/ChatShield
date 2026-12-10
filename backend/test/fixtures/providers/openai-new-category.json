@@ -1,0 +1,86 @@
+{
+  "note": "Model trả thêm danh mục lạ: \"violence/animal\" (có cha) và \"extremism\" (không có cha)",
+  "input": "x",
+  "response": {
+    "id": "modr-fixture",
+    "model": "omni-moderation-2024-09-26",
+    "results": [
+      {
+        "flagged": false,
+        "categories": {
+          "sexual": false,
+          "sexual/minors": false,
+          "harassment": false,
+          "harassment/threatening": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "category_scores": {
+          "sexual": 0.000012,
+          "sexual/minors": 0.000012,
+          "harassment": 0.000012,
+          "harassment/threatening": 0.000012,
+          "hate": 0.000012,
+          "hate/threatening": 0.000012,
+          "illicit": 0.000012,
+          "illicit/violent": 0.000012,
+          "self-harm": 0.000012,
+          "self-harm/intent": 0.000012,
+          "self-harm/instructions": 0.000012,
+          "violence": 0.2,
+          "violence/graphic": 0.000012,
+          "violence/animal": 0.66,
+          "extremism": 0.4
+        },
+        "category_applied_input_types": {
+          "sexual": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "note": "Đánh nhau có máu: Rekognition trả cả L1, L2, L3 (ParentName của L1 là chuỗi rỗng)",
+  "response": {
+    "ModerationLabels": [
+      {
+        "Confidence": 93.1,
+        "Name": "Violence",
+        "ParentName": "",
+        "TaxonomyLevel": 1
+      },
+      {
+        "Confidence": 93.1,
+        "Name": "Graphic Violence",
+        "ParentName": "Violence",
+        "TaxonomyLevel": 2
+      },
+      {
+        "Confidence": 91.2,
+        "Name": "Physical Violence",
+        "ParentName": "Graphic Violence",
+        "TaxonomyLevel": 3
+      },
+      {
+        "Confidence": 62.4,
+        "Name": "Blood & Gore",
+        "ParentName": "Graphic Violence",
+        "TaxonomyLevel": 3
+      }
+    ],
+    "ModerationModelVersion": "7.0",
+    "ContentTypes": []
+  }
+}

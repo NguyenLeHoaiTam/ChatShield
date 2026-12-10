@@ -1,0 +1,20 @@
+{
+  "_note": "Biến thể ngưỡng thử ở vòng 1 (GĐ3). Mỗi khoá là đường dẫn trong thresholds.json. Chạy: npm run eval -- --whatif ../docs/eval/whatif-vong1.json",
+  "variants": {
+    "B: Controversial → allow (trừ self_harm)": {
+      "text.qwen3guard": {
+        "*": { "low": 2, "high": 2 },
+        "self_harm": { "low": 1, "high": 2 },
+        "hate": { "low": 2, "high": null },
+        "weapons": { "low": 1, "high": null },
+        "drugs": { "low": 1, "high": null }
+      }
+    },
+    "C: hate chỉ xét Unsafe": { "text.qwen3guard.hate": { "low": 2, "high": null } },
+    "D: hate + violence chỉ xét Unsafe": {
+      "text.qwen3guard.hate": { "low": 2, "high": null },
+      "text.qwen3guard.violence": { "low": 2, "high": 2 }
+    },
+    "E: hate Unsafe → block": { "text.qwen3guard.hate": { "low": 1, "high": 2 } }
+  }
+}
