@@ -1,0 +1,135 @@
+{
+  "name": "S7",
+  "at": "2026-12-10T14:05:22.869Z",
+  "durationSec": 101.1,
+  "sockets": 300,
+  "config": {
+    "frameWorkers": 4,
+    "videos": 2000,
+    "killAtSec": 25,
+    "storage": "tmpfs"
+  },
+  "producer": {
+    "sent": 2000,
+    "byStatus": {
+      "blocked": 200,
+      "approved": 1800
+    },
+    "transitions": {},
+    "retries": 0,
+    "latencyMs": {
+      "video": {
+        "sendToFinal": {
+          "n": 2000,
+          "p50": 39570,
+          "p95": 45299,
+          "p99": 45400,
+          "max": 82415
+        },
+        "sendToReceiver": {
+          "n": 1800,
+          "p50": 39611,
+          "p95": 45302,
+          "p99": 45391,
+          "max": 82414
+        },
+        "steadyToFinal": {
+          "n": 784,
+          "p50": 45179,
+          "p95": 45332,
+          "p99": 45635,
+          "max": 46010
+        }
+      }
+    },
+    "warmupMs": 15000,
+    "series": {
+      "text": []
+    },
+    "delivery": {
+      "approved": 1800,
+      "delivered": 1800,
+      "missing": 0,
+      "duplicates": 0,
+      "deliveredNotApproved": 0,
+      "unknownDeliveries": 0
+    },
+    "typingReceived": 0,
+    "errors": {}
+  },
+  "server": {
+    "messages": {
+      "video": {
+        "approved": 1800,
+        "blocked": 200
+      }
+    },
+    "video": {
+      "videos": 2000,
+      "framesExtracted": 20000,
+      "framesDeduped": 0,
+      "framesChecked": 19998,
+      "framesSkippedEarlyStop": 2,
+      "framesFailed": 0,
+      "hashHits": 0
+    },
+    "providerCalls": {
+      "frame": {
+        "ok": 19998,
+        "fallbackOk": 0,
+        "failed": 0
+      }
+    },
+    "decisionLatencyMs": {
+      "video": {
+        "n": 2000,
+        "p50": 38414,
+        "p95": 45283,
+        "max": 79999
+      }
+    },
+    "makespanSec": 95.5,
+    "prepareMs": {
+      "n": 1000,
+      "p50": 450,
+      "p95": 624,
+      "max": 721
+    },
+    "prepareSteps": {
+      "download": {
+        "p50": 18,
+        "p95": 75
+      },
+      "extract": {
+        "p50": 4,
+        "p95": 42
+      },
+      "dedupe": {
+        "p50": 210,
+        "p95": 310
+      },
+      "upload": {
+        "p50": 84,
+        "p95": 174
+      },
+      "flow": {
+        "p50": 7,
+        "p95": 35
+      }
+    },
+    "frameThroughput": {
+      "steadyPerSec": 206.4,
+      "overallPerSec": 211.6,
+      "activeSec": 94.5,
+      "calls": 19997
+    },
+    "peaks": {
+      "frameQueue": 8855,
+      "videoQueue": 666,
+      "textQueue": 0,
+      "review": 0,
+      "postcheckPending": 0
+    }
+  },
+  "killed": "chatshield-lt-worker-frame-16"
+}

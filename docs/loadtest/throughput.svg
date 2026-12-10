@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img" aria-label="Số khung hình kiểm duyệt mỗi giây theo số worker-frame">
+<title>Số khung hình kiểm duyệt mỗi giây theo số worker-frame</title>
+<style>
+  .bg{fill:#ffffff} .title{fill:#191919;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#666666;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#666666;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#191919;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#e7e7e7;stroke-width:1} .axis{stroke:#c2c2c2;stroke-width:1} .band{fill:#efefef}
+  .leader{stroke:#c2c2c2;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#ffffff;stroke-width:2}
+  .s0.line,.s0.key{stroke:#257de0} .s0.dot{fill:#257de0} .s1.line,.s1.key{stroke:#f47230} .s1.dot{fill:#f47230} .s2.line,.s2.key{stroke:#00b894} .s2.dot{fill:#00b894} .s3.line,.s3.key{stroke:#f2a600} .s3.dot{fill:#f2a600}
+@media (prefers-color-scheme: dark){
+  .bg{fill:#191919} .title{fill:#efefef;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#9c9c9c;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#9c9c9c;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#efefef;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#303030;stroke-width:1} .axis{stroke:#474747;stroke-width:1} .band{fill:#2a2a2a}
+  .leader{stroke:#474747;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#191919;stroke-width:2}
+  .s0.line,.s0.key{stroke:#338ced} .s0.dot{fill:#338ced} .s1.line,.s1.key{stroke:#e76624} .s1.dot{fill:#e76624} .s2.line,.s2.key{stroke:#00a888} .s2.dot{fill:#00a888} .s3.line,.s3.key{stroke:#d28e05} .s3.dot{fill:#d28e05}}
+</style>
+<rect class="bg" width="680" height="360" rx="8"/>
+<text class="title" x="16" y="26">Số khung hình kiểm duyệt mỗi giây theo số worker-frame</text>
+<text class="sub" x="16" y="46">MockProvider 300 ± 100 ms, 20 job song song mỗi worker; trung bình ở 80% giữa của lượt đo</text>
+<g transform="translate(64 66)"><line class="s0 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">Không giới hạn TPS (S1)</text></g>
+<g transform="translate(249.79999999999998 66)"><line class="s1 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">FRAME_TPS = 50, giả lập quota (S2)</text></g>
+<line class="axis" x1="64" x2="530" y1="308" y2="308"/>
+<text class="tick" x="56" y="312" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="530" y1="236" y2="236"/>
+<text class="tick" x="56" y="240" text-anchor="end">200</text>
+<line class="grid" x1="64" x2="530" y1="164" y2="164"/>
+<text class="tick" x="56" y="168" text-anchor="end">400</text>
+<line class="grid" x1="64" x2="530" y1="92" y2="92"/>
+<text class="tick" x="56" y="96" text-anchor="end">600</text>
+<text class="tick" x="64" y="326" text-anchor="middle">1</text>
+<text class="tick" x="219.33333333333334" y="326" text-anchor="middle">2</text>
+<text class="tick" x="374.6666666666667" y="326" text-anchor="middle">4</text>
+<text class="tick" x="530" y="326" text-anchor="middle">8</text>
+<text class="sub" x="297" y="350" text-anchor="middle">Số container worker-frame</text>
+<text class="sub" transform="translate(16 200) rotate(-90)" text-anchor="middle">Khung / giây</text>
+<path class="s0 line" d="M64.0,284.3L219.3,260.7L374.7,214.2L530.0,136.5"/>
+<circle class="s0 dot" cx="64" cy="284.348" r="4.5"><title>Không giới hạn TPS (S1): Số container worker-frame 1 → 65,7</title></circle>
+<circle class="s0 dot" cx="219.33333333333334" cy="260.73199999999997" r="4.5"><title>Không giới hạn TPS (S1): Số container worker-frame 2 → 131,3</title></circle>
+<circle class="s0 dot" cx="374.6666666666667" cy="214.184" r="4.5"><title>Không giới hạn TPS (S1): Số container worker-frame 4 → 260,6</title></circle>
+<circle class="s0 dot" cx="530" cy="136.53199999999998" r="4.5"><title>Không giới hạn TPS (S1): Số container worker-frame 8 → 476,3</title></circle>
+<path class="s1 line" d="M64.0,290.0L219.3,289.9L374.7,289.9L530.0,290.1"/>
+<circle class="s1 dot" cx="64" cy="290.036" r="4.5"><title>FRAME_TPS = 50, giả lập quota (S2): Số container worker-frame 1 → 49,9</title></circle>
+<circle class="s1 dot" cx="219.33333333333334" cy="289.928" r="4.5"><title>FRAME_TPS = 50, giả lập quota (S2): Số container worker-frame 2 → 50,2</title></circle>
+<circle class="s1 dot" cx="374.6666666666667" cy="289.928" r="4.5"><title>FRAME_TPS = 50, giả lập quota (S2): Số container worker-frame 4 → 50,2</title></circle>
+<circle class="s1 dot" cx="530" cy="290.072" r="4.5"><title>FRAME_TPS = 50, giả lập quota (S2): Số container worker-frame 8 → 49,8</title></circle>
+<text class="lbl" x="542" y="140.53199999999998">S1: 476 khung/s</text>
+<text class="lbl" x="542" y="294.072">S2: 50 khung/s</text>
+</svg>

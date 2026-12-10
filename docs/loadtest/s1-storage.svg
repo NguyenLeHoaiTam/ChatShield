@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img" aria-label="Khung hình kiểm duyệt mỗi giây: storage trong RAM và trên đĩa">
+<title>Khung hình kiểm duyệt mỗi giây: storage trong RAM và trên đĩa</title>
+<style>
+  .bg{fill:#ffffff} .title{fill:#191919;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#666666;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#666666;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#191919;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#e7e7e7;stroke-width:1} .axis{stroke:#c2c2c2;stroke-width:1} .band{fill:#efefef}
+  .leader{stroke:#c2c2c2;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#ffffff;stroke-width:2}
+  .s0.line,.s0.key{stroke:#257de0} .s0.dot{fill:#257de0} .s1.line,.s1.key{stroke:#f47230} .s1.dot{fill:#f47230} .s2.line,.s2.key{stroke:#00b894} .s2.dot{fill:#00b894} .s3.line,.s3.key{stroke:#f2a600} .s3.dot{fill:#f2a600}
+@media (prefers-color-scheme: dark){
+  .bg{fill:#191919} .title{fill:#efefef;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#9c9c9c;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#9c9c9c;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#efefef;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#303030;stroke-width:1} .axis{stroke:#474747;stroke-width:1} .band{fill:#2a2a2a}
+  .leader{stroke:#474747;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#191919;stroke-width:2}
+  .s0.line,.s0.key{stroke:#338ced} .s0.dot{fill:#338ced} .s1.line,.s1.key{stroke:#e76624} .s1.dot{fill:#e76624} .s2.line,.s2.key{stroke:#00a888} .s2.dot{fill:#00a888} .s3.line,.s3.key{stroke:#d28e05} .s3.dot{fill:#d28e05}}
+</style>
+<rect class="bg" width="680" height="360" rx="8"/>
+<text class="title" x="16" y="26">Khung hình kiểm duyệt mỗi giây: storage trong RAM và trên đĩa</text>
+<text class="sub" x="16" y="46">8 worker-frame, 2.000 video × 10 khung, trung bình trượt 5 giây. Đĩa: RustFS fsync chung đĩa với Mongo, Redis</text>
+<g transform="translate(64 66)"><line class="s0 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">Storage trong RAM (tmpfs)</text></g>
+<g transform="translate(263 66)"><line class="s1 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">Storage trên đĩa</text></g>
+<line class="axis" x1="64" x2="530" y1="308" y2="308"/>
+<text class="tick" x="56" y="312" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="530" y1="236" y2="236"/>
+<text class="tick" x="56" y="240" text-anchor="end">200</text>
+<line class="grid" x1="64" x2="530" y1="164" y2="164"/>
+<text class="tick" x="56" y="168" text-anchor="end">400</text>
+<line class="grid" x1="64" x2="530" y1="92" y2="92"/>
+<text class="tick" x="56" y="96" text-anchor="end">600</text>
+<text class="tick" x="64" y="326" text-anchor="middle">0</text>
+<text class="tick" x="150.13678373382623" y="326" text-anchor="middle">50</text>
+<text class="tick" x="236.2735674676525" y="326" text-anchor="middle">100</text>
+<text class="tick" x="322.41035120147876" y="326" text-anchor="middle">150</text>
+<text class="tick" x="408.547134935305" y="326" text-anchor="middle">200</text>
+<text class="tick" x="494.68391866913123" y="326" text-anchor="middle">250</text>
+<text class="sub" x="297" y="350" text-anchor="middle">Thời gian từ lúc bắt đầu gửi (giây)</text>
+<text class="sub" transform="translate(16 200) rotate(-90)" text-anchor="middle">Khung / giây</text>
+<path class="s0 line" d="M64.0,308.0L66.8,308.0L70.2,265.5L71.9,245.7L73.6,225.6L75.4,217.4L77.1,191.0L78.8,188.1L80.5,179.2L82.3,182.6L84.0,156.8L85.7,150.0L87.6,144.3L89.3,152.3L91.0,149.5L92.8,148.8L94.5,149.0L96.2,147.3L97.9,140.0L99.7,138.2L101.4,138.9L103.1,136.5L104.8,136.9L106.6,136.9L108.3,138.4L110.0,137.1L111.7,141.5L113.4,140.7L115.2,137.3L116.9,133.9L118.6,132.7L120.3,126.8L122.1,127.2L123.8,127.1L125.5,126.6L127.2,127.5L128.9,127.7L130.7,127.2L132.4,125.8L134.1,125.8L135.8,124.3L137.6,124.5L139.3,123.9L141.0,124.5L142.7,123.4L144.5,148.6"/>
+<path class="s1 line" d="M64.0,308.0L68.7,308.0L70.4,308.0L72.1,298.3L73.8,285.0L75.5,282.2L77.3,264.0L79.2,260.3L80.9,247.2L82.6,258.2L84.3,241.9L86.1,248.2L87.8,241.3L89.5,246.2L91.2,243.7L92.9,252.2L94.7,252.3L96.4,254.3L98.1,254.5L99.8,253.4L101.6,249.8L103.3,252.9L105.0,240.2L106.7,254.2L108.4,247.9L110.3,253.3L112.1,246.6L113.8,259.5L115.5,244.3L117.2,252.4L119.0,261.1L120.7,274.5L122.4,272.7L124.1,288.2L125.8,288.2L127.6,285.0L129.3,286.3L131.0,286.4L132.7,285.0L134.5,289.6L136.2,286.4L137.9,285.0L139.6,284.0L141.4,285.0L143.2,285.5L145.0,285.0L146.7,285.2L148.4,285.9L150.1,285.0L151.9,285.9L153.6,284.7L155.3,284.7L157.0,283.2L158.8,285.0L160.5,285.0L162.2,283.7L163.9,285.0L165.6,287.6L167.5,285.0L169.3,284.5L171.0,285.0L172.7,284.2L174.4,285.0L176.2,285.0L177.9,282.1L179.6,285.7L181.3,285.0L183.0,285.0L184.8,285.0L186.5,283.7L188.2,284.7L189.9,285.2L191.7,283.5L193.4,285.0L195.1,283.4L197.0,285.5L198.7,284.5L200.4,284.0L202.2,285.0L203.9,286.1L205.6,283.2L207.3,281.8L209.1,285.2L210.8,284.6L212.5,286.3L214.2,285.7L215.9,285.9L217.7,286.0L219.4,285.8L221.1,284.2L222.8,285.1L224.6,283.5L226.3,284.6L228.0,285.1L229.7,285.0L231.6,284.2L233.3,284.7L235.1,286.3L236.8,285.0L238.5,285.0L240.2,285.4L242.0,284.2L243.7,285.8L245.4,284.4L247.1,284.5L248.8,285.1L250.6,284.0L252.3,282.8L254.0,284.0L255.7,283.1L257.6,285.0L259.4,284.5L261.1,285.0L262.8,284.6L264.5,285.8L266.2,285.0L268.0,285.0L269.7,285.0L271.4,284.2L273.1,285.0L274.9,285.0L276.6,284.3L278.5,284.7L280.2,283.9L281.9,282.9L283.6,284.3L285.4,285.8L287.1,285.3L288.8,285.8L290.5,286.0L292.3,283.7L294.0,285.7L295.7,284.8L297.4,284.3L299.2,284.2L300.9,282.6L302.6,284.6L304.3,284.9L306.0,285.0L307.9,285.0L309.7,283.5L311.4,283.3L313.1,281.4L314.8,284.2L316.6,283.0L318.3,284.3L320.0,285.2L321.7,284.3L323.4,283.6L325.2,282.4L326.9,284.9L328.6,284.2L330.3,283.4L332.1,284.2L333.8,281.6L335.5,282.8L337.2,285.0L339.1,282.8L340.8,284.2L342.6,282.0L344.3,284.2L346.0,279.3L347.7,285.0L349.5,283.2L351.2,285.4L352.9,285.0L354.6,280.8L356.3,284.2L358.1,277.3L359.8,284.2L361.7,284.5L363.4,285.0L365.1,285.7L366.9,282.9L368.6,285.0L370.3,280.3L372.0,285.7L373.7,284.0L375.5,285.0L377.2,285.0L378.9,282.2L380.6,284.2L382.4,282.0L384.1,285.0L385.8,284.2L387.5,286.4L389.3,284.3L391.1,281.7L392.9,286.9L394.6,279.9L396.3,284.7L398.0,281.0L399.8,282.0L401.5,284.3L403.2,284.2L404.9,283.8L406.7,279.6L408.4,284.2L410.1,282.9L411.8,285.0L413.7,283.7L415.4,284.9L417.2,285.0L418.9,279.8L420.6,285.0L422.3,278.5L424.1,285.0L425.8,284.5L427.5,283.6L429.2,284.7L430.9,281.1L432.7,285.0L434.4,283.1L436.1,284.9L437.8,283.3L439.7,285.7L441.5,285.7L443.2,278.7L444.9,285.0L446.6,280.1L448.3,284.2L450.1,285.0L451.8,285.0L453.5,284.2L455.2,280.6L457.0,285.0L458.7,284.2L460.6,284.2L462.3,284.2L464.0,283.2L465.7,285.0L467.5,278.7L469.2,285.7L470.9,284.9L472.6,285.0L474.4,285.0L476.1,281.9L477.8,285.0L479.5,278.4L481.4,285.5L483.1,285.0L484.9,285.0L486.6,284.6L488.3,283.5L490.0,284.4L491.8,284.9L493.5,285.0L495.2,285.0L496.9,281.8L498.6,285.0L500.4,283.7L502.3,285.0L504.0,283.9L505.7,284.9L507.4,285.0L509.2,277.3L510.9,285.0L512.6,283.0L514.3,284.7L516.0,285.0L517.8,283.9L519.5,285.0L521.2,279.3L522.9,285.0L524.7,285.0L526.4,285.0L528.1,283.7L530.0,283.2"/>
+<text class="lbl" x="542" y="287.16">Đĩa: xong ở 271 s</text>
+<text class="lbl" x="150.45175600739373" y="140.592">RAM: xong ở 47 s</text>
+</svg>

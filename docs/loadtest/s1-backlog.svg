@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img" aria-label="Số khung hình đang chờ trong queue mod-frame (S1)">
+<title>Số khung hình đang chờ trong queue mod-frame (S1)</title>
+<style>
+  .bg{fill:#ffffff} .title{fill:#191919;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#666666;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#666666;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#191919;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#e7e7e7;stroke-width:1} .axis{stroke:#c2c2c2;stroke-width:1} .band{fill:#efefef}
+  .leader{stroke:#c2c2c2;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#ffffff;stroke-width:2}
+  .s0.line,.s0.key{stroke:#257de0} .s0.dot{fill:#257de0} .s1.line,.s1.key{stroke:#f47230} .s1.dot{fill:#f47230} .s2.line,.s2.key{stroke:#00b894} .s2.dot{fill:#00b894} .s3.line,.s3.key{stroke:#f2a600} .s3.dot{fill:#f2a600}
+@media (prefers-color-scheme: dark){
+  .bg{fill:#191919} .title{fill:#efefef;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#9c9c9c;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#9c9c9c;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#efefef;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#303030;stroke-width:1} .axis{stroke:#474747;stroke-width:1} .band{fill:#2a2a2a}
+  .leader{stroke:#474747;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#191919;stroke-width:2}
+  .s0.line,.s0.key{stroke:#338ced} .s0.dot{fill:#338ced} .s1.line,.s1.key{stroke:#e76624} .s1.dot{fill:#e76624} .s2.line,.s2.key{stroke:#00a888} .s2.dot{fill:#00a888} .s3.line,.s3.key{stroke:#d28e05} .s3.dot{fill:#d28e05}}
+</style>
+<rect class="bg" width="680" height="360" rx="8"/>
+<text class="title" x="16" y="26">Số khung hình đang chờ trong queue mod-frame (S1)</text>
+<text class="sub" x="16" y="46">2.000 video × 10 khung mỗi lượt; số giây trên nhãn = lúc hàng chờ cạn, xử lý xong</text>
+<g transform="translate(64 66)"><line class="s0 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">1 worker</text></g>
+<g transform="translate(150.8 66)"><line class="s1 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">2 worker</text></g>
+<g transform="translate(237.60000000000002 66)"><line class="s2 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">4 worker</text></g>
+<g transform="translate(324.40000000000003 66)"><line class="s3 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">8 worker</text></g>
+<line class="axis" x1="64" x2="656" y1="308" y2="308"/>
+<text class="tick" x="56" y="312" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="656" y1="254" y2="254"/>
+<text class="tick" x="56" y="258" text-anchor="end">2.500</text>
+<line class="grid" x1="64" x2="656" y1="200" y2="200"/>
+<text class="tick" x="56" y="204" text-anchor="end">5.000</text>
+<line class="grid" x1="64" x2="656" y1="146" y2="146"/>
+<text class="tick" x="56" y="150" text-anchor="end">7.500</text>
+<line class="grid" x1="64" x2="656" y1="92" y2="92"/>
+<text class="tick" x="56" y="96" text-anchor="end">10.000</text>
+<text class="tick" x="64" y="326" text-anchor="middle">0</text>
+<text class="tick" x="256.45773732119636" y="326" text-anchor="middle">100</text>
+<text class="tick" x="448.9154746423927" y="326" text-anchor="middle">200</text>
+<text class="tick" x="641.373211963589" y="326" text-anchor="middle">300</text>
+<text class="sub" x="360" y="350" text-anchor="middle">Thời gian từ lúc bắt đầu gửi (giây)</text>
+<text class="sub" transform="translate(16 200) rotate(-90)" text-anchor="middle">Khung đang chờ</text>
+<path class="s0 line" d="M64.0,308.0L67.7,308.0L71.5,292.0L75.4,268.6L79.2,239.5L83.2,207.4L87.1,174.3L90.9,141.2L94.8,114.3L98.6,114.2L102.5,114.3L106.3,114.4L110.2,114.3L114.0,114.3L117.9,114.2L121.9,114.4L125.8,114.2L129.6,114.3L133.5,114.4L137.3,114.3L141.2,114.3L145.0,114.4L148.9,114.4L152.9,114.4L156.8,114.3L160.6,114.2L164.5,114.2L168.3,113.8L172.2,114.2L176.0,114.2L179.9,114.2L183.7,114.4L187.6,114.2L191.4,114.2L195.4,114.4L199.3,114.2L203.1,114.2L207.0,114.3L210.8,114.3L214.7,114.4L218.5,114.1L222.4,114.4L226.2,114.4L230.3,114.4L234.1,114.2L238.0,114.3L241.8,114.4L245.7,114.4L249.5,114.2L253.4,114.3L257.2,114.1L261.1,114.3L264.9,114.3L268.8,114.1L270.9,114.4L274.7,114.0L278.6,114.2L282.4,114.3L286.3,114.4L290.1,114.4L294.0,114.4L297.8,114.4L301.9,114.4L305.7,114.3L309.6,114.2L313.4,114.2L317.3,114.2L321.1,114.1L325.0,114.4L328.8,114.2L332.9,114.1L336.7,114.4L340.6,114.1L344.4,114.2L348.3,114.2L352.1,114.2L356.0,114.2L359.8,114.5L363.7,114.2L367.5,114.2L371.5,114.3L375.4,114.4L379.2,114.4L383.1,114.3L386.9,114.3L390.8,114.3L394.6,115.5L398.5,118.4L402.3,121.3L406.2,124.1L410.2,126.9L414.1,129.8L417.9,132.7L421.8,135.6L425.6,138.4L429.5,141.2L433.3,144.1L437.2,146.9L441.2,149.7L445.1,152.6L448.9,155.5L452.8,158.4L456.6,161.2L460.5,164.1L464.3,167.0L468.2,170.0L472.0,172.8L476.1,175.6L479.9,178.6L483.8,181.4L487.6,184.3L491.4,187.1L495.3,190.0L499.1,193.0L503.0,195.8L506.8,198.7L510.7,201.5L514.7,204.4L518.6,207.2L522.4,210.0L526.3,212.9L530.1,215.8L534.0,218.7L537.8,221.6L541.7,224.4L545.7,227.2L549.6,230.1L553.4,233.0L557.3,235.8L561.1,238.7L565.0,241.6L568.8,244.5L572.7,247.4L576.5,250.2L580.6,253.0L584.4,255.9L588.3,258.8L592.1,261.6L596.0,264.5L599.8,267.4L603.7,270.2L607.5,273.1L609.6,274.5L613.5,277.4L617.3,280.3L621.2,283.1L625.0,286.0L628.9,288.8L632.7,291.6L636.6,294.5L640.4,297.5L644.3,300.3L648.1,303.2L652.2,306.0L656.0,308.0"/>
+<path class="s1 line" d="M64.0,308.0L67.3,308.0L71.7,292.5L75.5,270.2L79.4,244.4L83.2,208.5L87.1,178.5L90.9,148.9L95.0,123.6L98.8,114.8L102.7,114.9L106.5,115.0L110.4,114.7L114.2,114.9L118.1,114.9L121.9,115.0L126.0,114.9L129.8,115.2L133.7,115.0L137.5,114.9L141.4,114.8L145.2,114.9L149.1,115.0L152.9,114.9L156.8,115.3L160.6,114.7L164.7,114.9L168.5,115.0L172.4,114.9L176.2,114.8L180.1,115.1L183.9,114.6L187.8,114.9L191.6,114.9L195.4,114.8L199.5,114.9L203.3,114.9L207.2,114.9L211.0,114.7L214.9,114.9L218.7,115.1L222.6,114.7L226.4,114.9L230.3,115.0L234.1,120.8L238.0,126.4L240.1,129.3L243.9,135.0L247.8,140.6L251.6,146.5L255.5,152.2L259.3,157.9L263.2,163.6L267.0,169.1L270.9,174.9L274.7,180.6L278.6,186.2L282.6,192.1L286.5,197.9L290.3,203.7L294.2,209.4L298.0,215.0L301.9,220.7L305.7,226.4L309.6,232.1L313.4,237.9L317.3,243.5L321.1,249.2L325.2,254.8L329.0,260.4L332.9,266.0L336.7,271.9L340.6,277.5L344.4,283.1L348.3,288.9L352.1,294.5L356.0,300.3L359.8,306.0L363.8,308.0"/>
+<path class="s2 line" d="M64.0,308.0L67.3,308.0L72.3,296.7L76.1,282.5L80.0,262.3L83.8,251.6L87.7,236.8L91.5,220.9L95.4,208.8L99.4,192.8L103.3,178.6L107.1,161.9L111.0,146.5L114.8,134.8L118.7,117.9L122.5,116.2L126.4,116.3L130.2,116.6L134.1,116.5L137.9,116.2L141.8,116.3L145.6,116.5L149.5,116.6L151.6,118.2L155.4,129.8L159.3,141.1L163.1,152.4L167.0,163.6L170.8,175.2L174.7,186.5L178.5,198.0L182.4,209.3L186.4,221.0L190.3,232.3L194.1,243.6L198.0,255.2L201.8,266.7L205.6,278.2L209.5,289.6L213.3,301.2L217.4,308.0"/>
+<path class="s3 line" d="M64.0,308.0L67.1,308.0L70.9,308.0L74.8,308.0L78.6,307.2L82.5,307.8L86.3,307.8L90.4,308.0L94.2,307.1L98.1,307.2L101.9,307.5L105.8,306.9L109.6,307.8L113.5,307.9L117.3,306.3L121.2,306.3L125.0,304.7L128.9,302.1L132.7,302.3L136.6,299.4L140.4,299.9L144.3,296.5L148.1,294.7L152.0,307.8L155.8,308.0"/>
+<text class="lbl" x="148.1040312093628" y="284.6728" text-anchor="middle">8 worker: 48 s</text>
+<text class="lbl" x="213.64889466840052" y="282.1704">4 worker: 80 s</text>
+<text class="lbl" x="344.7126137841352" y="272.8632">2 worker: 156 s</text>
+<text class="lbl" x="592.6514954486345" y="277.1784" text-anchor="end">1 worker: 308 s</text>
+</svg>

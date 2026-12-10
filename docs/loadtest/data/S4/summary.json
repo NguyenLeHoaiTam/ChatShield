@@ -1,0 +1,107 @@
+{
+  "name": "S4",
+  "at": "2026-12-10T14:20:23.823Z",
+  "durationSec": 22.2,
+  "sockets": 300,
+  "config": {
+    "frameWorkers": 4,
+    "sends": 3000,
+    "distinctFiles": 50,
+    "frames": 10,
+    "storage": "tmpfs"
+  },
+  "producer": {
+    "sent": 3000,
+    "byStatus": {
+      "approved": 3000
+    },
+    "transitions": {},
+    "retries": 0,
+    "latencyMs": {
+      "video": {
+        "sendToFinal": {
+          "n": 3000,
+          "p50": 2734,
+          "p95": 4335,
+          "p99": 4611,
+          "max": 5367
+        },
+        "sendToReceiver": {
+          "n": 3000,
+          "p50": 2735,
+          "p95": 4381,
+          "p99": 4606,
+          "max": 5367
+        },
+        "steadyToFinal": {
+          "n": 396,
+          "p50": 2624,
+          "p95": 2722,
+          "p99": 2738,
+          "max": 2749
+        }
+      }
+    },
+    "warmupMs": 15000,
+    "series": {
+      "text": []
+    },
+    "delivery": {
+      "approved": 3000,
+      "delivered": 3000,
+      "missing": 0,
+      "duplicates": 0,
+      "deliveredNotApproved": 0,
+      "unknownDeliveries": 0
+    },
+    "typingReceived": 0,
+    "errors": {}
+  },
+  "server": {
+    "messages": {
+      "video": {
+        "approved": 3000
+      }
+    },
+    "video": {
+      "videos": 122,
+      "framesExtracted": 1220,
+      "framesDeduped": 0,
+      "framesChecked": 1220,
+      "framesSkippedEarlyStop": 0,
+      "framesFailed": 0,
+      "hashHits": 2878
+    },
+    "providerCalls": {
+      "frame": {
+        "ok": 1220,
+        "fallbackOk": 0,
+        "failed": 0
+      }
+    },
+    "decisionLatencyMs": {
+      "video": {
+        "n": 3000,
+        "p50": 814,
+        "p95": 2283,
+        "max": 4653
+      }
+    },
+    "makespanSec": 16.2,
+    "prepareMs": null,
+    "prepareSteps": {},
+    "frameThroughput": {
+      "steadyPerSec": 250.3,
+      "overallPerSec": 200,
+      "activeSec": 6.1,
+      "calls": 1220
+    },
+    "peaks": {
+      "frameQueue": 711,
+      "videoQueue": 257,
+      "textQueue": 0,
+      "review": 0,
+      "postcheckPending": 0
+    }
+  }
+}

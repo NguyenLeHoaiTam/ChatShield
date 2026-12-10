@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img" aria-label="Tin đang chờ duyệt và chờ hậu kiểm khi provider text chính sập (S9)">
+<title>Tin đang chờ duyệt và chờ hậu kiểm khi provider text chính sập (S9)</title>
+<style>
+  .bg{fill:#ffffff} .title{fill:#191919;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#666666;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#666666;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#191919;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#e7e7e7;stroke-width:1} .axis{stroke:#c2c2c2;stroke-width:1} .band{fill:#efefef}
+  .leader{stroke:#c2c2c2;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#ffffff;stroke-width:2}
+  .s0.line,.s0.key{stroke:#257de0} .s0.dot{fill:#257de0} .s1.line,.s1.key{stroke:#f47230} .s1.dot{fill:#f47230} .s2.line,.s2.key{stroke:#00b894} .s2.dot{fill:#00b894} .s3.line,.s3.key{stroke:#f2a600} .s3.dot{fill:#f2a600}
+@media (prefers-color-scheme: dark){
+  .bg{fill:#191919} .title{fill:#efefef;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#9c9c9c;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#9c9c9c;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#efefef;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#303030;stroke-width:1} .axis{stroke:#474747;stroke-width:1} .band{fill:#2a2a2a}
+  .leader{stroke:#474747;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#191919;stroke-width:2}
+  .s0.line,.s0.key{stroke:#338ced} .s0.dot{fill:#338ced} .s1.line,.s1.key{stroke:#e76624} .s1.dot{fill:#e76624} .s2.line,.s2.key{stroke:#00a888} .s2.dot{fill:#00a888} .s3.line,.s3.key{stroke:#d28e05} .s3.dot{fill:#d28e05}}
+</style>
+<rect class="bg" width="680" height="360" rx="8"/>
+<text class="title" x="16" y="26">Tin đang chờ duyệt và chờ hậu kiểm khi provider text chính sập (S9)</text>
+<text class="sub" x="16" y="46">Text 5 tin/giây, 30% có từ trong watchlist; job recheck / postcheck chạy mỗi 20 giây</text>
+<g transform="translate(64 66)"><line class="s0 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">Chờ admin duyệt (review)</text></g>
+<g transform="translate(256.4 66)"><line class="s1 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">Đã giao, chờ hậu kiểm</text></g>
+<rect class="band" x="135.12693970999746" y="92" width="213.38081912999237" height="216"/>
+<text class="sub" x="141.12693970999746" y="106">Provider chính sập</text>
+<line class="axis" x1="64" x2="530" y1="308" y2="308"/>
+<text class="tick" x="56" y="312" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="530" y1="254" y2="254"/>
+<text class="tick" x="56" y="258" text-anchor="end">200</text>
+<line class="grid" x1="64" x2="530" y1="200" y2="200"/>
+<text class="tick" x="56" y="204" text-anchor="end">400</text>
+<line class="grid" x1="64" x2="530" y1="146" y2="146"/>
+<text class="tick" x="56" y="150" text-anchor="end">600</text>
+<line class="grid" x1="64" x2="530" y1="92" y2="92"/>
+<text class="tick" x="56" y="96" text-anchor="end">800</text>
+<text class="tick" x="64" y="326" text-anchor="middle">0</text>
+<text class="tick" x="182.54489951666244" y="326" text-anchor="middle">100</text>
+<text class="tick" x="301.0897990333249" y="326" text-anchor="middle">200</text>
+<text class="tick" x="419.63469854998726" y="326" text-anchor="middle">300</text>
+<text class="sub" x="297" y="350" text-anchor="middle">Thời gian từ lúc bắt đầu gửi (giây)</text>
+<text class="sub" transform="translate(16 200) rotate(-90)" text-anchor="middle">Số tin</text>
+<path class="s0 line" d="M64.0,308.0L66.4,308.0L68.7,308.0L71.1,308.0L73.6,308.0L76.0,308.0L78.3,308.0L80.7,308.0L83.1,308.0L85.5,308.0L87.9,308.0L90.3,308.0L92.7,308.0L95.1,308.0L97.4,308.0L99.9,308.0L102.3,308.0L104.7,308.0L107.0,308.0L109.4,308.0L111.8,308.0L114.3,308.0L116.6,308.0L119.0,308.0L121.4,308.0L123.7,308.0L126.1,308.0L128.5,308.0L132.2,308.0L134.5,308.0L136.9,308.0L139.3,307.5L141.6,306.9L144.1,306.9L146.5,306.4L148.9,305.8L151.2,305.3L153.6,304.8L156.0,304.2L158.4,303.7L160.7,303.1L163.1,302.6L165.6,302.1L168.0,301.5L170.3,301.0L172.7,300.4L175.2,299.9L177.6,299.4L179.9,298.8L182.3,298.3L184.7,298.0L187.0,297.5L189.4,296.9L191.8,296.4L194.2,295.9L196.5,295.3L199.0,294.8L201.4,294.2L203.8,293.7L206.1,293.1L208.5,292.9L210.9,292.3L213.4,291.8L215.7,291.3L218.1,290.7L220.5,290.2L222.9,290.2L225.2,289.6L227.6,289.1L230.1,288.6L232.5,288.0L234.8,287.5L237.2,286.9L239.6,286.4L242.1,285.9L244.4,285.3L246.8,284.8L249.2,284.2L251.5,283.7L253.9,283.2L256.3,282.9L258.7,282.4L261.0,281.8L263.5,281.3L265.9,280.7L268.3,280.2L270.6,279.4L273.0,279.1L275.4,278.3L277.9,278.0L280.2,277.8L282.6,276.9L285.0,276.4L287.3,276.1L291.0,275.1L293.4,274.5L295.8,274.0L298.1,273.4L300.6,273.4L303.0,273.4L305.4,272.9L307.7,272.4L310.1,271.8L312.5,271.3L315.0,270.7L317.3,270.2L319.7,269.7L322.1,269.1L324.4,268.6L326.8,268.3L329.3,268.0L331.7,267.8L334.0,267.2L336.4,266.7L338.8,266.1L341.2,265.6L343.5,265.1L346.0,264.5L348.4,264.0L350.8,263.7L353.1,263.2L355.5,262.6L358.0,262.1L360.4,261.8L362.7,261.8L365.1,261.8L367.5,261.8L369.8,261.8L372.2,261.8L374.7,261.8L377.1,261.8L379.4,261.8L381.8,261.8L384.2,306.4L386.7,306.4L389.1,306.4L391.4,306.4L393.8,306.4L396.2,306.4L398.5,306.4L400.9,306.4L403.3,306.4L405.8,306.4L408.1,306.4L410.5,306.4L412.9,306.4L415.2,306.4L417.6,306.4L420.1,306.4L422.5,306.4L424.9,306.4L427.2,306.4L429.6,306.4L432.0,306.4L433.3,306.4L435.6,306.4L438.0,306.4L440.4,306.4L442.8,306.4L445.1,306.4L447.5,306.4L450.0,306.4L452.4,306.4L454.7,306.4L457.1,306.4L459.5,306.4L461.8,306.4L464.3,306.4L466.7,306.4L469.1,306.4L471.4,306.4L473.8,306.4L476.2,306.4L478.6,306.4L481.0,306.4L483.4,306.4L485.8,306.4L488.2,306.4L490.5,306.4L492.9,306.4L495.3,306.4L497.8,306.4L500.1,306.4L502.5,306.4L504.9,306.4L507.2,306.4L509.6,306.4L512.1,306.4L514.5,306.4L516.8,306.4L519.2,306.4L521.6,306.4L524.0,306.4L526.4,308.0L528.8,308.0L530.0,308.0"/>
+<path class="s1 line" d="M64.0,308.0L66.4,308.0L68.7,308.0L71.1,308.0L73.6,308.0L76.0,308.0L78.3,308.0L80.7,308.0L83.1,308.0L85.5,308.0L87.9,308.0L90.3,308.0L92.7,308.0L95.1,308.0L97.4,308.0L99.9,308.0L102.3,308.0L104.7,308.0L107.0,308.0L109.4,308.0L111.8,308.0L114.3,308.0L116.6,308.0L119.0,308.0L121.4,308.0L123.7,308.0L126.1,308.0L128.5,308.0L132.2,308.0L134.5,308.0L136.9,307.7L139.3,305.6L141.6,303.4L144.1,301.0L146.5,298.8L148.9,296.9L151.2,294.5L153.6,292.3L156.0,290.2L158.4,288.0L160.7,286.1L163.1,283.7L165.6,281.5L168.0,279.6L170.3,277.5L172.7,275.1L175.2,272.9L177.6,270.7L179.9,268.6L182.3,266.4L184.7,264.3L187.0,262.1L189.4,259.9L191.8,257.8L194.2,255.6L196.5,253.5L199.0,251.3L201.4,249.1L203.8,247.0L206.1,244.6L208.5,242.7L210.9,240.5L213.4,238.1L215.7,235.9L218.1,233.8L220.5,231.6L222.9,229.7L225.2,227.5L227.6,225.4L230.1,223.2L232.5,221.3L234.8,219.2L237.2,217.0L239.6,214.8L242.1,212.4L244.4,210.3L246.8,208.1L249.2,205.9L251.5,203.8L253.9,201.6L256.3,199.5L258.7,197.3L261.0,195.1L263.5,193.0L265.9,190.6L268.3,188.7L270.6,186.5L273.0,184.3L275.4,182.2L277.9,180.0L280.2,177.6L282.6,175.7L285.0,173.5L287.3,171.1L291.0,167.9L293.4,166.0L295.8,163.8L298.1,161.4L300.6,159.5L303.0,157.6L305.4,155.4L307.7,153.3L310.1,151.1L312.5,149.0L315.0,146.8L317.3,144.7L319.7,142.5L322.1,140.1L324.4,138.2L326.8,135.7L329.3,133.8L331.7,131.7L334.0,129.5L336.4,127.4L338.8,125.2L341.2,123.1L343.5,120.9L346.0,118.7L348.4,116.6L350.8,114.4L353.1,112.3L355.5,110.4L358.0,107.9L360.4,107.7L362.7,107.7L365.1,107.7L367.5,107.7L369.8,107.7L372.2,107.7L374.7,107.7L377.1,107.7L379.4,107.7L381.8,107.7L384.2,119.0L386.7,161.7L389.1,161.7L391.4,161.7L393.8,161.7L396.2,161.7L398.5,161.7L400.9,161.7L403.3,161.7L405.8,161.7L408.1,215.7L410.5,215.7L412.9,215.7L415.2,215.7L417.6,215.7L420.1,215.7L422.5,215.7L424.9,215.7L427.2,215.7L429.6,215.7L432.0,269.7L433.3,269.7L435.6,269.7L438.0,269.7L440.4,269.7L442.8,269.7L445.1,269.7L447.5,269.7L450.0,269.7L452.4,269.7L454.7,298.3L457.1,299.9L459.5,299.9L461.8,299.9L464.3,299.9L466.7,299.9L469.1,299.9L471.4,299.9L473.8,299.9L476.2,299.9L478.6,299.9L481.0,299.9L483.4,299.9L485.8,299.9L488.2,299.9L490.5,299.9L492.9,299.9L495.3,299.9L497.8,299.9L500.1,299.9L502.5,299.9L504.9,299.9L507.2,299.9L509.6,299.9L512.1,299.9L514.5,299.9L516.8,299.9L519.2,299.9L521.6,299.9L524.0,299.9L526.4,308.0L528.8,308.0L530.0,308.0"/>
+<text class="lbl" x="542" y="312">Chờ duyệt</text>
+<line class="leader" x1="536" y1="308" x2="538" y2="323"/>
+<text class="lbl" x="542" y="327">Chờ hậu kiểm</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img" aria-label="Độ trễ tin text p95 (gửi → có kết quả) theo thời gian">
+<title>Độ trễ tin text p95 (gửi → có kết quả) theo thời gian</title>
+<style>
+  .bg{fill:#ffffff} .title{fill:#191919;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#666666;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#666666;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#191919;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#e7e7e7;stroke-width:1} .axis{stroke:#c2c2c2;stroke-width:1} .band{fill:#efefef}
+  .leader{stroke:#c2c2c2;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#ffffff;stroke-width:2}
+  .s0.line,.s0.key{stroke:#257de0} .s0.dot{fill:#257de0} .s1.line,.s1.key{stroke:#f47230} .s1.dot{fill:#f47230} .s2.line,.s2.key{stroke:#00b894} .s2.dot{fill:#00b894} .s3.line,.s3.key{stroke:#f2a600} .s3.dot{fill:#f2a600}
+@media (prefers-color-scheme: dark){
+  .bg{fill:#191919} .title{fill:#efefef;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#9c9c9c;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#9c9c9c;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#efefef;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#303030;stroke-width:1} .axis{stroke:#474747;stroke-width:1} .band{fill:#2a2a2a}
+  .leader{stroke:#474747;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#191919;stroke-width:2}
+  .s0.line,.s0.key{stroke:#338ced} .s0.dot{fill:#338ced} .s1.line,.s1.key{stroke:#e76624} .s1.dot{fill:#e76624} .s2.line,.s2.key{stroke:#00a888} .s2.dot{fill:#00a888} .s3.line,.s3.key{stroke:#d28e05} .s3.dot{fill:#d28e05}}
+</style>
+<rect class="bg" width="680" height="360" rx="8"/>
+<text class="title" x="16" y="26">Độ trễ tin text p95 (gửi → có kết quả) theo thời gian</text>
+<text class="sub" x="16" y="46">Mỗi điểm: p95 của tin gửi trong 5 giây. S1: 2.000 video, mỗi người gửi 3 video cùng lúc từ giây 0</text>
+<g transform="translate(64 66)"><line class="s0 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">Hệ thống rảnh (S3)</text></g>
+<g transform="translate(216.8 66)"><line class="s1 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">Đang kiểm video, 8 worker-frame (S1)</text></g>
+<line class="axis" x1="64" x2="530" y1="308" y2="308"/>
+<text class="tick" x="56" y="312" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="530" y1="236" y2="236"/>
+<text class="tick" x="56" y="240" text-anchor="end">2.000</text>
+<line class="grid" x1="64" x2="530" y1="164" y2="164"/>
+<text class="tick" x="56" y="168" text-anchor="end">4.000</text>
+<line class="grid" x1="64" x2="530" y1="92" y2="92"/>
+<text class="tick" x="56" y="96" text-anchor="end">6.000</text>
+<text class="tick" x="64" y="326" text-anchor="middle">0</text>
+<text class="tick" x="148.72727272727272" y="326" text-anchor="middle">10</text>
+<text class="tick" x="233.45454545454544" y="326" text-anchor="middle">20</text>
+<text class="tick" x="318.1818181818182" y="326" text-anchor="middle">30</text>
+<text class="tick" x="402.9090909090909" y="326" text-anchor="middle">40</text>
+<text class="tick" x="487.6363636363636" y="326" text-anchor="middle">50</text>
+<text class="sub" x="297" y="350" text-anchor="middle">Thời điểm gửi, tính từ lúc bắt đầu (giây)</text>
+<text class="sub" transform="translate(16 200) rotate(-90)" text-anchor="middle">Độ trễ p95 (ms)</text>
+<path class="s0 line" d="M64.0,294.4L106.4,294.0L148.7,293.3L191.1,293.8L233.5,294.0L275.8,293.9L318.2,293.6L360.5,293.8L402.9,293.6L445.3,293.8L487.6,293.4L530.0,293.5"/>
+<path class="s1 line" d="M64.0,222.9L106.4,159.5L148.7,250.7L191.1,289.5L233.5,290.8L275.8,291.5L318.2,293.2L360.5,292.7L402.9,292.7L445.3,294.2"/>
+<text class="lbl" x="542" y="297.456">Rảnh: 404 ms</text>
+<text class="lbl" x="451.27272727272725" y="286.248">S1: 382 ms</text>
+</svg>

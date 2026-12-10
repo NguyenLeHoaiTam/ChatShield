@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img" aria-label="Lần gọi provider thành công mỗi giây: chính và dự phòng (S5)">
+<title>Lần gọi provider thành công mỗi giây: chính và dự phòng (S5)</title>
+<style>
+  .bg{fill:#ffffff} .title{fill:#191919;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#666666;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#666666;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#191919;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#e7e7e7;stroke-width:1} .axis{stroke:#c2c2c2;stroke-width:1} .band{fill:#efefef}
+  .leader{stroke:#c2c2c2;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#ffffff;stroke-width:2}
+  .s0.line,.s0.key{stroke:#257de0} .s0.dot{fill:#257de0} .s1.line,.s1.key{stroke:#f47230} .s1.dot{fill:#f47230} .s2.line,.s2.key{stroke:#00b894} .s2.dot{fill:#00b894} .s3.line,.s3.key{stroke:#f2a600} .s3.dot{fill:#f2a600}
+@media (prefers-color-scheme: dark){
+  .bg{fill:#191919} .title{fill:#efefef;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif} .sub{fill:#9c9c9c;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .tick{fill:#9c9c9c;font:11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums} .lbl{fill:#efefef;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .grid{stroke:#303030;stroke-width:1} .axis{stroke:#474747;stroke-width:1} .band{fill:#2a2a2a}
+  .leader{stroke:#474747;stroke-width:1} .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .key{stroke-width:3;stroke-linecap:round} .dot{stroke:#191919;stroke-width:2}
+  .s0.line,.s0.key{stroke:#338ced} .s0.dot{fill:#338ced} .s1.line,.s1.key{stroke:#e76624} .s1.dot{fill:#e76624} .s2.line,.s2.key{stroke:#00a888} .s2.dot{fill:#00a888} .s3.line,.s3.key{stroke:#d28e05} .s3.dot{fill:#d28e05}}
+</style>
+<rect class="bg" width="680" height="360" rx="8"/>
+<text class="title" x="16" y="26">Lần gọi provider thành công mỗi giây: chính và dự phòng (S5)</text>
+<text class="sub" x="16" y="46">Trung bình trượt 5 giây. Vùng xám: provider chính sập (mock:control)</text>
+<g transform="translate(64 66)"><line class="s0 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">Provider chính</text></g>
+<g transform="translate(190.39999999999998 66)"><line class="s1 key" x1="0" x2="16" y1="0" y2="0"/><text class="sub" x="22" y="4">Provider dự phòng</text></g>
+<rect class="band" x="152.8465204957102" y="92" width="266.5395614871306" height="216"/>
+<text class="sub" x="158.8465204957102" y="106">Provider chính sập</text>
+<line class="axis" x1="64" x2="530" y1="308" y2="308"/>
+<text class="tick" x="56" y="312" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="530" y1="254" y2="254"/>
+<text class="tick" x="56" y="258" text-anchor="end">100</text>
+<line class="grid" x1="64" x2="530" y1="200" y2="200"/>
+<text class="tick" x="56" y="204" text-anchor="end">200</text>
+<line class="grid" x1="64" x2="530" y1="146" y2="146"/>
+<text class="tick" x="56" y="150" text-anchor="end">300</text>
+<line class="grid" x1="64" x2="530" y1="92" y2="92"/>
+<text class="tick" x="56" y="96" text-anchor="end">400</text>
+<text class="tick" x="64" y="326" text-anchor="middle">0</text>
+<text class="tick" x="152.8465204957102" y="326" text-anchor="middle">20</text>
+<text class="tick" x="241.6930409914204" y="326" text-anchor="middle">40</text>
+<text class="tick" x="330.5395614871306" y="326" text-anchor="middle">60</text>
+<text class="tick" x="419.3860819828408" y="326" text-anchor="middle">80</text>
+<text class="tick" x="508.23260247855103" y="326" text-anchor="middle">100</text>
+<text class="sub" x="297" y="350" text-anchor="middle">Thời gian từ lúc bắt đầu gửi (giây)</text>
+<text class="sub" transform="translate(16 200) rotate(-90)" text-anchor="middle">Lần gọi / giây</text>
+<path class="s0 line" d="M64.0,308.0L72.9,305.8L83.5,235.8L88.0,218.5L92.4,210.6L97.3,184.0L101.8,158.5L106.2,174.0L110.6,174.6L115.1,172.6L119.5,170.6L124.0,169.3L128.4,168.0L132.9,167.0L137.3,165.0L141.7,165.4L146.2,165.4L150.6,165.3L155.1,168.4L159.5,192.8L164.0,220.8L168.4,248.5L172.8,276.9L177.3,302.6L181.7,308.0L186.2,308.0L191.1,308.0L195.5,308.0L199.9,308.0L204.4,308.0L208.8,308.0L213.3,308.0L217.7,308.0L222.1,308.0L226.6,308.0L231.0,308.0L235.5,308.0L239.9,308.0L244.4,308.0L248.8,308.0L253.2,308.0L257.7,308.0L262.1,308.0L266.6,308.0L271.0,308.0L275.5,308.0L279.9,308.0L284.3,308.0L288.8,308.0L293.2,308.0L297.7,308.0L302.1,308.0L306.6,308.0L311.0,308.0L315.4,308.0L319.9,308.0L324.3,308.0L329.2,308.0L333.2,308.0L338.1,308.0L342.5,308.0L347.0,308.0L351.4,308.0L355.9,308.0L360.3,308.0L364.7,308.0L369.2,308.0L373.6,308.0L378.1,308.0L382.5,308.0L387.0,308.0L391.4,308.0L395.8,308.0L400.3,308.0L404.7,308.0L409.2,308.0L413.6,308.0L418.1,308.0L422.5,308.0L426.9,308.0L431.8,308.0L436.3,308.0L440.7,308.0L445.2,308.0L449.6,307.7L454.0,297.3L458.5,269.6L462.9,240.4L467.4,211.1L471.8,182.8L476.2,163.4L480.7,145.6L485.1,140.4L489.6,142.0L494.0,141.9L498.5,143.1L502.9,158.9L507.3,163.5L511.8,161.9L516.2,161.8L520.7,173.9L525.6,203.6L530.0,233.3"/>
+<path class="s1 line" d="M64.0,308.0L72.9,308.0L83.5,308.0L88.0,308.0L92.4,308.0L97.3,308.0L101.8,308.0L106.2,308.0L110.6,308.0L115.1,308.0L119.5,308.0L124.0,308.0L128.4,308.0L132.9,308.0L137.3,308.0L141.7,308.0L146.2,308.0L150.6,308.0L155.1,307.8L159.5,296.6L164.0,282.9L168.4,267.2L172.8,252.4L177.3,237.5L181.7,234.5L186.2,223.5L191.1,210.7L195.5,197.2L199.9,184.6L204.4,170.8L208.8,166.3L213.3,166.6L217.7,167.2L222.1,165.9L226.6,164.4L231.0,163.9L235.5,163.5L239.9,163.1L244.4,163.3L248.8,164.8L253.2,165.3L257.7,164.4L262.1,163.0L266.6,163.3L271.0,162.5L275.5,162.7L279.9,163.9L284.3,163.9L288.8,163.2L293.2,163.7L297.7,163.7L302.1,163.4L306.6,163.7L311.0,164.0L315.4,164.3L319.9,164.0L324.3,163.6L329.2,163.7L333.2,164.4L338.1,163.7L342.5,164.4L347.0,163.8L351.4,163.6L355.9,163.1L360.3,162.7L364.7,161.4L369.2,162.5L373.6,163.0L378.1,163.1L382.5,162.8L387.0,163.7L391.4,162.8L395.8,162.7L400.3,163.1L404.7,163.4L409.2,162.8L413.6,162.1L418.1,162.8L422.5,162.0L426.9,162.2L431.8,162.3L436.3,163.4L440.7,163.5L445.2,163.8L449.6,163.7L454.0,174.0L458.5,202.5L462.9,230.7L467.4,259.6L471.8,288.3L476.2,307.2L480.7,308.0L485.1,308.0L489.6,308.0L494.0,308.0L498.5,308.0L502.9,308.0L507.3,308.0L511.8,308.0L516.2,308.0L520.7,308.0L525.6,308.0L530.0,308.0"/>
+<text class="lbl" x="542" y="237.264">Provider chính</text>
+<text class="lbl" x="542" y="312">Dự phòng</text>
+</svg>

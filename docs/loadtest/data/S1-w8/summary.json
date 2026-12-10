@@ -1,0 +1,237 @@
+{
+  "name": "S1-w8",
+  "at": "2026-12-10T13:48:59.783Z",
+  "durationSec": 49.8,
+  "sockets": 310,
+  "config": {
+    "frameWorkers": 8,
+    "videoWorkers": 4,
+    "concurrencyVideo": 8,
+    "videos": 2000,
+    "frames": 10,
+    "blockRatio": 0.1,
+    "textRate": 5,
+    "frameTps": 0,
+    "storage": "tmpfs"
+  },
+  "producer": {
+    "sent": 2232,
+    "byStatus": {
+      "approved": 2032,
+      "blocked": 200
+    },
+    "transitions": {},
+    "retries": 0,
+    "latencyMs": {
+      "text": {
+        "sendToFinal": {
+          "n": 232,
+          "p50": 384,
+          "p95": 2916,
+          "p99": 3936,
+          "max": 4152
+        },
+        "sendToReceiver": {
+          "n": 232,
+          "p50": 386,
+          "p95": 2930,
+          "p99": 3945,
+          "max": 4165
+        },
+        "steadyToFinal": {
+          "n": 157,
+          "p50": 345,
+          "p95": 461,
+          "p99": 550,
+          "max": 553
+        }
+      },
+      "video": {
+        "sendToFinal": {
+          "n": 2000,
+          "p50": 17874,
+          "p95": 19981,
+          "p99": 20522,
+          "max": 21051
+        },
+        "sendToReceiver": {
+          "n": 1800,
+          "p50": 17883,
+          "p95": 19981,
+          "p99": 20522,
+          "max": 21047
+        },
+        "steadyToFinal": {
+          "n": 632,
+          "p50": 18298,
+          "p95": 18704,
+          "p99": 18778,
+          "max": 18888
+        }
+      }
+    },
+    "warmupMs": 15000,
+    "series": {
+      "text": [
+        {
+          "t": 0,
+          "n": 25,
+          "p50": 843,
+          "p95": 2363
+        },
+        {
+          "t": 5,
+          "n": 25,
+          "p50": 2690,
+          "p95": 4124
+        },
+        {
+          "t": 10,
+          "n": 25,
+          "p50": 1016,
+          "p95": 1593
+        },
+        {
+          "t": 15,
+          "n": 25,
+          "p50": 331,
+          "p95": 513
+        },
+        {
+          "t": 20,
+          "n": 25,
+          "p50": 356,
+          "p95": 477
+        },
+        {
+          "t": 25,
+          "n": 25,
+          "p50": 340,
+          "p95": 459
+        },
+        {
+          "t": 30,
+          "n": 25,
+          "p50": 373,
+          "p95": 410
+        },
+        {
+          "t": 35,
+          "n": 25,
+          "p50": 363,
+          "p95": 426
+        },
+        {
+          "t": 40,
+          "n": 25,
+          "p50": 345,
+          "p95": 424
+        },
+        {
+          "t": 45,
+          "n": 7,
+          "p50": 283,
+          "p95": 382
+        }
+      ]
+    },
+    "delivery": {
+      "approved": 2032,
+      "delivered": 2032,
+      "missing": 0,
+      "duplicates": 0,
+      "deliveredNotApproved": 0,
+      "unknownDeliveries": 0
+    },
+    "typingReceived": 0,
+    "errors": {}
+  },
+  "server": {
+    "messages": {
+      "video": {
+        "blocked": 200,
+        "approved": 1800
+      },
+      "text": {
+        "approved": 232
+      }
+    },
+    "video": {
+      "videos": 2000,
+      "framesExtracted": 20000,
+      "framesDeduped": 0,
+      "framesChecked": 20000,
+      "framesSkippedEarlyStop": 0,
+      "framesFailed": 0,
+      "hashHits": 0
+    },
+    "providerCalls": {
+      "text": {
+        "ok": 232,
+        "fallbackOk": 0,
+        "failed": 0
+      },
+      "frame": {
+        "ok": 20000,
+        "fallbackOk": 0,
+        "failed": 0
+      }
+    },
+    "decisionLatencyMs": {
+      "text": {
+        "n": 232,
+        "p50": 354,
+        "p95": 1775,
+        "max": 3066
+      },
+      "video": {
+        "n": 2000,
+        "p50": 16226,
+        "p95": 18492,
+        "max": 18762
+      }
+    },
+    "makespanSec": 46.6,
+    "prepareMs": {
+      "n": 1000,
+      "p50": 594,
+      "p95": 722,
+      "max": 845
+    },
+    "prepareSteps": {
+      "download": {
+        "p50": 47,
+        "p95": 96
+      },
+      "extract": {
+        "p50": 16,
+        "p95": 49
+      },
+      "dedupe": {
+        "p50": 277,
+        "p95": 337
+      },
+      "upload": {
+        "p50": 160,
+        "p95": 237
+      },
+      "flow": {
+        "p50": 22,
+        "p95": 47
+      }
+    },
+    "frameThroughput": {
+      "steadyPerSec": 476.3,
+      "overallPerSec": 464,
+      "activeSec": 43.1,
+      "calls": 20000
+    },
+    "peaks": {
+      "frameQueue": 617,
+      "videoQueue": 847,
+      "textQueue": 0,
+      "review": 0,
+      "postcheckPending": 0
+    }
+  }
+}

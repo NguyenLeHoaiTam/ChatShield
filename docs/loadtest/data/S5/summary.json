@@ -1,0 +1,302 @@
+{
+  "name": "S5",
+  "at": "2026-12-10T14:02:54.356Z",
+  "durationSec": 106.9,
+  "sockets": 310,
+  "config": {
+    "frameWorkers": 4,
+    "videos": 2500,
+    "textRate": 5,
+    "outage": {
+      "fromSec": 20,
+      "toSec": 80
+    },
+    "storage": "tmpfs"
+  },
+  "producer": {
+    "sent": 3014,
+    "byStatus": {
+      "approved": 2764,
+      "blocked": 250
+    },
+    "transitions": {},
+    "retries": 0,
+    "latencyMs": {
+      "text": {
+        "sendToFinal": {
+          "n": 514,
+          "p50": 338,
+          "p95": 1905,
+          "p99": 3140,
+          "max": 3335
+        },
+        "sendToReceiver": {
+          "n": 514,
+          "p50": 338,
+          "p95": 1904,
+          "p99": 3115,
+          "max": 3350
+        },
+        "steadyToFinal": {
+          "n": 439,
+          "p50": 317,
+          "p95": 650,
+          "p99": 755,
+          "max": 1009
+        }
+      },
+      "video": {
+        "sendToFinal": {
+          "n": 2500,
+          "p50": 34328,
+          "p95": 37823,
+          "p99": 38161,
+          "max": 38996
+        },
+        "sendToReceiver": {
+          "n": 2250,
+          "p50": 34333,
+          "p95": 37830,
+          "p99": 38160,
+          "max": 38996
+        },
+        "steadyToFinal": {
+          "n": 1303,
+          "p50": 34358,
+          "p95": 37765,
+          "p99": 37888,
+          "max": 38286
+        }
+      }
+    },
+    "warmupMs": 15000,
+    "series": {
+      "text": [
+        {
+          "t": 0,
+          "n": 25,
+          "p50": 941,
+          "p95": 2533
+        },
+        {
+          "t": 5,
+          "n": 25,
+          "p50": 2907,
+          "p95": 3302
+        },
+        {
+          "t": 10,
+          "n": 25,
+          "p50": 416,
+          "p95": 1239
+        },
+        {
+          "t": 15,
+          "n": 25,
+          "p50": 315,
+          "p95": 423
+        },
+        {
+          "t": 20,
+          "n": 25,
+          "p50": 660,
+          "p95": 755
+        },
+        {
+          "t": 25,
+          "n": 25,
+          "p50": 341,
+          "p95": 657
+        },
+        {
+          "t": 30,
+          "n": 25,
+          "p50": 318,
+          "p95": 395
+        },
+        {
+          "t": 35,
+          "n": 25,
+          "p50": 276,
+          "p95": 407
+        },
+        {
+          "t": 40,
+          "n": 25,
+          "p50": 297,
+          "p95": 416
+        },
+        {
+          "t": 45,
+          "n": 25,
+          "p50": 314,
+          "p95": 418
+        },
+        {
+          "t": 50,
+          "n": 25,
+          "p50": 338,
+          "p95": 418
+        },
+        {
+          "t": 55,
+          "n": 25,
+          "p50": 298,
+          "p95": 405
+        },
+        {
+          "t": 60,
+          "n": 25,
+          "p50": 334,
+          "p95": 396
+        },
+        {
+          "t": 65,
+          "n": 25,
+          "p50": 301,
+          "p95": 396
+        },
+        {
+          "t": 70,
+          "n": 25,
+          "p50": 331,
+          "p95": 414
+        },
+        {
+          "t": 75,
+          "n": 25,
+          "p50": 287,
+          "p95": 386
+        },
+        {
+          "t": 80,
+          "n": 25,
+          "p50": 295,
+          "p95": 399
+        },
+        {
+          "t": 85,
+          "n": 25,
+          "p50": 307,
+          "p95": 400
+        },
+        {
+          "t": 90,
+          "n": 25,
+          "p50": 307,
+          "p95": 856
+        },
+        {
+          "t": 95,
+          "n": 25,
+          "p50": 298,
+          "p95": 392
+        },
+        {
+          "t": 100,
+          "n": 14,
+          "p50": 315,
+          "p95": 407
+        }
+      ]
+    },
+    "delivery": {
+      "approved": 2764,
+      "delivered": 2764,
+      "missing": 0,
+      "duplicates": 0,
+      "deliveredNotApproved": 0,
+      "unknownDeliveries": 0
+    },
+    "typingReceived": 0,
+    "errors": {}
+  },
+  "server": {
+    "messages": {
+      "video": {
+        "blocked": 250,
+        "approved": 2250
+      },
+      "text": {
+        "approved": 514
+      }
+    },
+    "video": {
+      "videos": 2500,
+      "framesExtracted": 25000,
+      "framesDeduped": 0,
+      "framesChecked": 25000,
+      "framesSkippedEarlyStop": 0,
+      "framesFailed": 0,
+      "hashHits": 0
+    },
+    "providerCalls": {
+      "frame": {
+        "ok": 8371,
+        "fallbackOk": 16629,
+        "failed": 839
+      },
+      "text": {
+        "ok": 384,
+        "fallbackOk": 330,
+        "failed": 28
+      }
+    },
+    "decisionLatencyMs": {
+      "text": {
+        "n": 514,
+        "p50": 322,
+        "p95": 1001,
+        "max": 2433
+      },
+      "video": {
+        "n": 2500,
+        "p50": 34286,
+        "p95": 37729,
+        "max": 38263
+      }
+    },
+    "makespanSec": 103,
+    "prepareMs": {
+      "n": 1000,
+      "p50": 62,
+      "p95": 122,
+      "max": 607
+    },
+    "prepareSteps": {
+      "download": {
+        "p50": 4,
+        "p95": 14
+      },
+      "extract": {
+        "p50": 1,
+        "p95": 5
+      },
+      "dedupe": {
+        "p50": 30,
+        "p95": 64
+      },
+      "upload": {
+        "p50": 17,
+        "p95": 35
+      },
+      "flow": {
+        "p50": 3,
+        "p95": 7
+      }
+    },
+    "frameThroughput": {
+      "steadyPerSec": 250.5,
+      "overallPerSec": 254.1,
+      "activeSec": 98.4,
+      "calls": 25000
+    },
+    "peaks": {
+      "frameQueue": 8898,
+      "videoQueue": 689,
+      "textQueue": 91,
+      "review": 0,
+      "postcheckPending": 330
+    }
+  }
+}

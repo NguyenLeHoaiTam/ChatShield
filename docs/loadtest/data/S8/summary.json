@@ -1,0 +1,139 @@
+{
+  "name": "S8",
+  "at": "2026-12-10T14:07:17.594Z",
+  "durationSec": 34.3,
+  "sockets": 2000,
+  "config": {
+    "apis": 3,
+    "sockets": 2000,
+    "texts": 3000,
+    "textRate": 100,
+    "storage": "tmpfs"
+  },
+  "producer": {
+    "sent": 3000,
+    "byStatus": {
+      "approved": 3000
+    },
+    "transitions": {},
+    "retries": 0,
+    "latencyMs": {
+      "text": {
+        "sendToFinal": {
+          "n": 3000,
+          "p50": 314,
+          "p95": 402,
+          "p99": 410,
+          "max": 429
+        },
+        "sendToReceiver": {
+          "n": 3000,
+          "p50": 314,
+          "p95": 402,
+          "p99": 410,
+          "max": 429
+        },
+        "steadyToFinal": {
+          "n": 1508,
+          "p50": 315,
+          "p95": 402,
+          "p99": 409,
+          "max": 420
+        }
+      }
+    },
+    "warmupMs": 15000,
+    "series": {
+      "text": [
+        {
+          "t": 0,
+          "n": 493,
+          "p50": 312,
+          "p95": 406
+        },
+        {
+          "t": 5,
+          "n": 499,
+          "p50": 310,
+          "p95": 402
+        },
+        {
+          "t": 10,
+          "n": 500,
+          "p50": 317,
+          "p95": 401
+        },
+        {
+          "t": 15,
+          "n": 500,
+          "p50": 312,
+          "p95": 402
+        },
+        {
+          "t": 20,
+          "n": 500,
+          "p50": 314,
+          "p95": 400
+        },
+        {
+          "t": 25,
+          "n": 500,
+          "p50": 319,
+          "p95": 401
+        },
+        {
+          "t": 30,
+          "n": 8,
+          "p50": 275,
+          "p95": 361
+        }
+      ]
+    },
+    "delivery": {
+      "approved": 3000,
+      "delivered": 3000,
+      "missing": 0,
+      "duplicates": 0,
+      "deliveredNotApproved": 0,
+      "unknownDeliveries": 0
+    },
+    "typingReceived": 1000,
+    "errors": {}
+  },
+  "server": {
+    "messages": {
+      "text": {
+        "approved": 3000
+      }
+    },
+    "video": {
+      "hashHits": 0
+    },
+    "providerCalls": {
+      "text": {
+        "ok": 3000,
+        "fallbackOk": 0,
+        "failed": 0
+      }
+    },
+    "decisionLatencyMs": {
+      "text": {
+        "n": 3000,
+        "p50": 308,
+        "p95": 395,
+        "max": 409
+      }
+    },
+    "makespanSec": 30.3,
+    "prepareMs": null,
+    "prepareSteps": {},
+    "frameThroughput": null,
+    "peaks": {
+      "frameQueue": 0,
+      "videoQueue": 0,
+      "textQueue": 0,
+      "review": 0,
+      "postcheckPending": 0
+    }
+  }
+}

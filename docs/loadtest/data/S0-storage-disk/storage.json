@@ -1,0 +1,69 @@
+{
+  "scenario": "S0-storage-disk",
+  "storage": "disk",
+  "at": "2026-12-10T14:15:29.223Z",
+  "objectBytes": 12000,
+  "opsPerLevel": 600,
+  "rows": [
+    {
+      "concurrency": 1,
+      "put": {
+        "concurrency": 1,
+        "opsPerSec": 143,
+        "p50": 6,
+        "p95": 11
+      },
+      "get": {
+        "concurrency": 1,
+        "opsPerSec": 323,
+        "p50": 3,
+        "p95": 6
+      }
+    },
+    {
+      "concurrency": 8,
+      "put": {
+        "concurrency": 8,
+        "opsPerSec": 622,
+        "p50": 12,
+        "p95": 18
+      },
+      "get": {
+        "concurrency": 8,
+        "opsPerSec": 1008,
+        "p50": 8,
+        "p95": 10
+      }
+    },
+    {
+      "concurrency": 32,
+      "put": {
+        "concurrency": 32,
+        "opsPerSec": 1043,
+        "p50": 30,
+        "p95": 37
+      },
+      "get": {
+        "concurrency": 32,
+        "opsPerSec": 1007,
+        "p50": 30,
+        "p95": 51
+      }
+    },
+    {
+      "concurrency": 128,
+      "put": {
+        "concurrency": 128,
+        "opsPerSec": 857,
+        "p50": 137,
+        "p95": 203
+      },
+      "get": {
+        "concurrency": 128,
+        "opsPerSec": 932,
+        "p50": 145,
+        "p95": 165
+      }
+    }
+  ]
+}
