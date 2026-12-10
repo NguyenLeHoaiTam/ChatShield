@@ -61,7 +61,13 @@ const serverSummary = async (rows) => {
   ]);
   const hashHits = await m.Message.countDocuments({ 'moderation.results': { $elemMatch: { provider: 'hash', tier: 1 } } });
 
-  const calls = await m.ProviderCall.aggregate([{ $group: { _id: { kind: '$kind', fb: '$isFallback', ok: '$ok' }, n: { $sum: 1 } } }]);
+  // Chỉ đếm lần gọi của tin thuộc lượt này: job hậu kiểm của lượt trước còn đang chạy lúc xoá dữ liệu vẫn ghi
+  // provider_calls sau đó (vd S6 từng thấy 39 lần gọi "thành công" của S5 dù cả hai provider đang sập)
+  const calls = await m.ProviderCall.aggregate([
+    { $lookup: { from: m.Message.collection.collectionName, localField: 'messageId', foreignField: '_id', as: 'msg', pipeline: [{ $project: { _id: 1 } }] } },
+    { $match: { 'msg.0': { $exists: true } } },
+    { $group: { _id: { kind: '$kind', fb: '$isFallback', ok: '$ok' }, n: { $sum: 1 } } },
+  ]);
   const providerCalls = {};
   for (const c of calls) {
     const k = c._id.kind;
